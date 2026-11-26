@@ -1,0 +1,40 @@
+# ═══════════════════════════════════════════════
+# CSA2-lite Demo — .gitignore
+# ═══════════════════════════════════════════════
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ── Virtual Environment ──
+.venv/
+venv/
+ENV/
+
+# ── Model weights (tải lại từ HuggingFace) ──
+models/
+
+# ── Jupyter ──
+.ipynb_checkpoints/
+
+# ── Pytest ──
+.pytest_cache/
+
+# ── IDE ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ──
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# ── Misc ──
+*.log
+*.tmp
+

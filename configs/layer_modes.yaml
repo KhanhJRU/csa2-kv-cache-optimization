@@ -1,0 +1,54 @@
+# Layer mode assignment for Qwen3-0.6B (28 layers)
+# Reference: DeepSeek-V4.1-Flash (arXiv:2609.19969), §2.3.1 & page 22
+#
+# Mapping from DeepSeek 40 layers → Qwen3 28 layers:
+#   - Encoder analogy (layers 0-13): CSA2 with m=2
+#   - Decoder analogy (layers 14-27): CSA2 with m=1
+#   - First 2 layers: SWA only (like DeepSeek)
+#
+# Modes:
+#   swa   — sliding window attention only (no global KV stored)
+#   full  — compute own Main KV + Indexer K + Top-K indices
+#   reindex — reuse Main KV from nearest Full layer, recompute Top-K
+#   reuse — reuse Main KV AND Top-K indices from nearest Full/Reindex
+
+layers:
+  # --- Encoder-like (m=2, nén chuỗi) ---
+  0:  { mode: "swa",     m: null }   # SWA only
+  1:  { mode: "swa",     m: null }   # SWA only
+  2:  { mode: "full",    m: 2 }      # Group 1: Full
+  3:  { mode: "reuse",   m: 2 }
+  4:  { mode: "reuse",   m: 2 }
+  5:  { mode: "reuse",   m: 2 }
+  6:  { mode: "reuse",   m: 2 }
+  7:  { mode: "full",    m: 2 }      # Group 2: Full
+  8:  { mode: "reuse",   m: 2 }
+  9:  { mode: "reuse",   m: 2 }
+  10: { mode: "reuse",   m: 2 }
+  11: { mode: "reuse",   m: 2 }
+  12: { mode: "full",    m: 2 }      # Group 3: Full
+  13: { mode: "reuse",   m: 2 }
+
+  # --- Decoder-like (m=1, không nén chuỗi, chỉ sparse) ---
+  14: { mode: "reuse",   m: 1 }
+  15: { mode: "reuse",   m: 1 }
+  16: { mode: "reuse",   m: 1 }
+  17: { mode: "full",    m: 1 }      # Group 4: Full
+  18: { mode: "reuse",   m: 1 }
+  19: { mode: "reuse",   m: 1 }
+  20: { mode: "reuse",   m: 1 }
+  21: { mode: "reindex", m: 1 }      # Group 5: Reindex
+  22: { mode: "reuse",   m: 1 }
+  23: { mode: "reuse",   m: 1 }
+  24: { mode: "reuse",   m: 1 }
+  25: { mode: "reindex", m: 1 }      # Group 6: Reindex
+  26: { mode: "reuse",   m: 1 }
+  27: { mode: "reuse",   m: 1 }
+
+# Summary:
+#   SWA only:  2 layers (0, 1)
+#   Full:      4 layers (2, 7, 12, 17)  — store own KV
+#   Reindex:   2 layers (21, 25)        — reuse KV, recompute index
+#   Reuse:    20 layers                 — reuse KV + index
+#   → Only 4/28 layers need their own KV storage = ~85% reduction
+

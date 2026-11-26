@@ -1,0 +1,33 @@
+# Default configuration for CSA2-lite experiments
+# Reference: DeepSeek-V4.1-Flash (arXiv:2609.19969), §2.3
+
+model:
+  name: "Qwen3-0.6B"
+  path: "models/Qwen3-0.6B"
+  dtype: "bfloat16"
+
+csa2:
+  m: 2                # compression ratio (m tokens → 1 entry)
+  K: 128              # top-K entries to select
+  n_win: 128          # sliding window size
+  scorer: "relu_sum"  # relu_sum | random | recency | attn_mass
+  select_per_kv_group: false  # share selection across all heads (like CSA2)
+
+experiment:
+  context_lengths: [1024, 2048, 4096]
+  seed: 42
+  num_ppl_segments: 16        # 16 segments for perplexity
+  num_passkey_trials: 5       # 5 trials per depth x N
+  passkey_depths: [10, 30, 50, 70, 90]  # % of N
+  speed_warmup: 3
+  speed_repeats: 10
+  decode_tokens: 64
+
+ablation:
+  pool_logit_bias: false  # cộng log(m) vào logit mục nén
+  n_sink: 0               # attention sink tokens
+
+paths:
+  results: "results"
+  plots: "results/plots"
+

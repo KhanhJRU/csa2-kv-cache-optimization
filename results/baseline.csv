@@ -1,0 +1,4 @@
+config,N,ppl,bpb,num_segments,total_tokens,prefill_mean_ms,prefill_std_ms,decode_mean_ms_per_token,decode_std_ms_per_token,peak_vram_mib,passkey_avg_accuracy,kv_memory_mib,kv_bytes_per_token
+baseline,1024,20.1052,1.072529,16,16368,244.3,0.88,62.153,2.949,1444.3,1.0,112.0,114688
+baseline,2048,20.5922,1.04265,16,32752,739.71,0.69,67.713,0.237,1838.5,1.0,224.0,114688
+baseline,4096,19.7886,1.012338,16,65520,4974.55,0.68,132.576,1.857,3827.6,1.0,448.0,114688
