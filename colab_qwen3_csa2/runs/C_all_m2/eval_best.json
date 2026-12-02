@@ -1,0 +1,1156 @@
+{
+  "label": "C_all_m2",
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "base_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "checkpoint": "D:\\Workspace\\projects\\university\\csa2-kv-cache-optimization\\colab_qwen3_csa2\\runs\\C_all_m2\\best.pt",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "dtype": "torch.float16",
+  "pytorch": "2.14.1+cu126",
+  "transformers": "4.51.3",
+  "adapter_config": {
+    "m": 2,
+    "top_k": 64,
+    "window": 128,
+    "index_heads": 4,
+    "index_dim": 32,
+    "block_size": 8,
+    "top_blocks": 16,
+    "latent_dim": 0,
+    "hierarchy": true,
+    "chunk_size": 128,
+    "layer_modes": [
+      "swa",
+      "swa",
+      "full",
+      "reuse",
+      "reindex",
+      "reuse",
+      "reindex",
+      "reuse",
+      "full",
+      "reuse",
+      "reindex",
+      "reuse",
+      "reindex",
+      "reuse",
+      "full",
+      "reuse",
+      "reindex",
+      "reuse",
+      "reindex",
+      "reuse",
+      "full",
+      "reuse",
+      "reindex",
+      "reuse",
+      "reindex",
+      "reuse",
+      "full",
+      "reuse"
+    ],
+    "lora_rank": 8,
+    "pooling": "gated",
+    "kv_fp8": false
+  },
+  "complete": true,
+  "kv_summary": {
+    "dtype_bytes": 2,
+    "native_bytes_per_token": 114688,
+    "csa2_bytes_per_token": 10400.0,
+    "max_tokens_native_in_4GiB": 37449,
+    "max_tokens_csa2_in_4GiB": 411555,
+    "asymptotic_compression": 11.027692307692307
+  },
+  "kv": [
+    {
+      "method": "native",
+      "context": 1024,
+      "measured_cache_bytes": 117440512,
+      "measured_bytes_per_token": 114688.0,
+      "prefill_peak_allocated_bytes": 1374208512,
+      "analytic_native_bytes": 117440512
+    },
+    {
+      "method": "csa2",
+      "context": 1024,
+      "measured_cache_bytes": 25444352,
+      "measured_bytes_per_token": 24848.0,
+      "prefill_peak_allocated_bytes": 1461574144,
+      "analytic": {
+        "native_dense": 0,
+        "local_windows": 14794752,
+        "global_main": 10485760,
+        "global_indexer_k": 163840,
+        "total": 25444352,
+        "native_reference": 117440512,
+        "compression_ratio": 4.615582743077914,
+        "saving_fraction": 0.7833426339285714
+      }
+    },
+    {
+      "method": "native",
+      "context": 2048,
+      "measured_cache_bytes": 234881024,
+      "measured_bytes_per_token": 114688.0,
+      "prefill_peak_allocated_bytes": 1519452672,
+      "analytic_native_bytes": 234881024
+    },
+    {
+      "method": "csa2",
+      "context": 2048,
+      "measured_cache_bytes": 36093952,
+      "measured_bytes_per_token": 17624.0,
+      "prefill_peak_allocated_bytes": 1492256768,
+      "analytic": {
+        "native_dense": 0,
+        "local_windows": 14794752,
+        "global_main": 20971520,
+        "global_indexer_k": 327680,
+        "total": 36093952,
+        "native_reference": 234881024,
+        "compression_ratio": 6.507489786654562,
+        "saving_fraction": 0.8463309151785714
+      }
+    },
+    {
+      "method": "native",
+      "context": 4096,
+      "measured_cache_bytes": 469762048,
+      "measured_bytes_per_token": 114688.0,
+      "prefill_peak_allocated_bytes": 1809940992,
+      "analytic_native_bytes": 469762048
+    },
+    {
+      "method": "csa2",
+      "context": 4096,
+      "measured_cache_bytes": 57393152,
+      "measured_bytes_per_token": 14012.0,
+      "prefill_peak_allocated_bytes": 1554098176,
+      "analytic": {
+        "native_dense": 0,
+        "local_windows": 14794752,
+        "global_main": 41943040,
+        "global_indexer_k": 655360,
+        "total": 57393152,
+        "native_reference": 469762048,
+        "compression_ratio": 8.184984299172138,
+        "saving_fraction": 0.8778250558035714
+      }
+    }
+  ],
+  "quality": [
+    {
+      "dataset": "wikitext",
+      "length": 2048,
+      "segments": 6,
+      "tokens_sha256": "d5ca3fc0d6d634924f1a4ae09ff49cc0a3c0477df8a31de209e56fb02bc88e51",
+      "all": {
+        "scored_tokens": 12282,
+        "utf8_bytes": 51446.0,
+        "native_nll": 2.4985810531202994,
+        "native_ppl": 12.16521990729137,
+        "native_bpb": 0.8605685311710409,
+        "native_accuracy": 0.4955219019703631,
+        "csa2_nll": 3.2430187569920745,
+        "csa2_ppl": 25.610918308615904,
+        "csa2_bpb": 1.1169699237011037,
+        "csa2_accuracy": 0.3937469467513434,
+        "kl_native_to_csa2": 0.7414729767557736,
+        "top1_agreement": 0.6312489822504478,
+        "delta_bpb": 0.2564013925300628
+      },
+      "beyond_window": {
+        "scored_tokens": 11520,
+        "utf8_bytes": 48326.0,
+        "native_nll": 2.4582457186462388,
+        "native_ppl": 11.684296007616306,
+        "native_bpb": 0.8454179409695047,
+        "native_accuracy": 0.5001736111111111,
+        "csa2_nll": 3.248613412649495,
+        "csa2_ppl": 25.754604139213058,
+        "csa2_bpb": 1.1172341485213775,
+        "csa2_accuracy": 0.3927083333333333,
+        "kl_native_to_csa2": 0.7852588314254421,
+        "top1_agreement": 0.61796875,
+        "delta_bpb": 0.27181620755187275
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 2.9532047070191147,
+          "csa2_nll": 3.1870383448599355,
+          "kl": 0.2760146004875826
+        },
+        {
+          "position_end": 512,
+          "native_nll": 2.4205961706353065,
+          "csa2_nll": 3.062408806687747,
+          "kl": 0.6520775853142643
+        },
+        {
+          "position_end": 768,
+          "native_nll": 2.471291495945227,
+          "csa2_nll": 3.355813907878352,
+          "kl": 0.8707218351210031
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 2.5556704199275457,
+          "csa2_nll": 3.3700508725116642,
+          "kl": 0.781472005390223
+        },
+        {
+          "position_end": 1280,
+          "native_nll": 2.3374625627737524,
+          "csa2_nll": 3.381152221711053,
+          "kl": 1.037317085663877
+        },
+        {
+          "position_end": 1536,
+          "native_nll": 2.2200216351080377,
+          "csa2_nll": 3.0441262514305785,
+          "kl": 0.8000503404954268
+        },
+        {
+          "position_end": 1792,
+          "native_nll": 2.4726368419054268,
+          "csa2_nll": 3.300903217621302,
+          "kl": 0.806823574443238
+        },
+        {
+          "position_end": 2048,
+          "native_nll": 2.557996683955937,
+          "csa2_nll": 3.242655012358491,
+          "kl": 0.7071728020732205
+        }
+      ]
+    },
+    {
+      "dataset": "pg19",
+      "length": 2048,
+      "segments": 6,
+      "tokens_sha256": "130be44873a1e531c08d3d0a98cb737cb3bf60a8adc5d2f9fe7f522b8a709be8",
+      "all": {
+        "scored_tokens": 12282,
+        "utf8_bytes": 49527.0,
+        "native_nll": 3.129351670800886,
+        "native_ppl": 22.859154479883266,
+        "native_bpb": 1.1195821890783424,
+        "native_accuracy": 0.407914020517831,
+        "csa2_nll": 3.664283635629948,
+        "csa2_ppl": 39.028167757700835,
+        "csa2_bpb": 1.3109637796421236,
+        "csa2_accuracy": 0.33390327308255985,
+        "kl_native_to_csa2": 0.5577741881942154,
+        "top1_agreement": 0.6194430874450415,
+        "delta_bpb": 0.19138159056378123
+      },
+      "beyond_window": {
+        "scored_tokens": 11520,
+        "utf8_bytes": 46398.0,
+        "native_nll": 3.092846664572994,
+        "native_ppl": 22.03972847522626,
+        "native_bpb": 1.1078632260186352,
+        "native_accuracy": 0.4123263888888889,
+        "csa2_nll": 3.657981071593642,
+        "csa2_ppl": 38.78296374984098,
+        "csa2_bpb": 1.3102953848668537,
+        "csa2_accuracy": 0.33394097222222224,
+        "kl_native_to_csa2": 0.5886882992581456,
+        "top1_agreement": 0.6055555555555555,
+        "delta_bpb": 0.20243215884821852
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 3.433631145283774,
+          "csa2_nll": 3.6582882855535295,
+          "kl": 0.2694355159369479
+        },
+        {
+          "position_end": 512,
+          "native_nll": 3.3066194581922304,
+          "csa2_nll": 3.8024528765377,
+          "kl": 0.5433821187116337
+        },
+        {
+          "position_end": 768,
+          "native_nll": 3.120981963614554,
+          "csa2_nll": 3.6621322740280817,
+          "kl": 0.5548915858427677
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 3.1114127324740743,
+          "csa2_nll": 3.745116521553849,
+          "kl": 0.6156449534404208
+        },
+        {
+          "position_end": 1280,
+          "native_nll": 3.1118476877668955,
+          "csa2_nll": 3.6824068299195765,
+          "kl": 0.6101415739368955
+        },
+        {
+          "position_end": 1536,
+          "native_nll": 2.860480496085041,
+          "csa2_nll": 3.478924612277467,
+          "kl": 0.5838233997240726
+        },
+        {
+          "position_end": 1792,
+          "native_nll": 3.0666138617159597,
+          "csa2_nll": 3.6561742913727358,
+          "kl": 0.6340974682602791
+        },
+        {
+          "position_end": 2048,
+          "native_nll": 3.0228098422568115,
+          "csa2_nll": 3.6286341379463196,
+          "kl": 0.6511416061772026
+        }
+      ]
+    }
+  ],
+  "needle": [
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 1024,
+      "depth": 0.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 0.0,
+      "trials": 2,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "12507",
+          "output": "12507."
+        },
+        {
+          "method": "csa2",
+          "answer": "12507",
+          "output": "the password that is used to unlock the computer. The pass"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 1024,
+      "depth": 50.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 50.0,
+      "trials": 2,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "11618",
+          "output": "11618."
+        },
+        {
+          "method": "csa2",
+          "answer": "11618",
+          "output": "a password that is used to unlock a computer or a phone"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 1024,
+      "depth": 100.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 100.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "22078",
+          "output": "22078."
+        },
+        {
+          "method": "csa2",
+          "answer": "22078",
+          "output": "22078. The pass key is"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 2048,
+      "depth": 0.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 0.0,
+      "trials": 2,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "47856",
+          "output": "47856."
+        },
+        {
+          "method": "csa2",
+          "answer": "47856",
+          "output": "the password that is used to unlock the computer screen. The"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 2048,
+      "depth": 50.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 50.0,
+      "trials": 2,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "87456",
+          "output": "87456."
+        },
+        {
+          "method": "csa2",
+          "answer": "87456",
+          "output": "the password that is used to unlock the computer screen. The"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 2048,
+      "depth": 100.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 100.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "97599",
+          "output": "97599."
+        },
+        {
+          "method": "csa2",
+          "answer": "97599",
+          "output": "97599. Remember it. 9"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 4096,
+      "depth": 0.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 0.0,
+      "trials": 2,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "97328",
+          "output": "97328."
+        },
+        {
+          "method": "csa2",
+          "answer": "97328",
+          "output": "a password that is used to access a computer or a network"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 4096,
+      "depth": 50.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 50.0,
+      "trials": 2,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "49433",
+          "output": "49433."
+        },
+        {
+          "method": "csa2",
+          "answer": "49433",
+          "output": "a password that is used to access a certain website or application"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 4096,
+      "depth": 100.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 100.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "81344",
+          "output": "81344."
+        },
+        {
+          "method": "csa2",
+          "answer": "81344",
+          "output": "81344. The pass key is"
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 1024,
+      "depth": 0.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 0.0,
+      "trials": 2,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "6422662",
+          "output": "**6422662**."
+        },
+        {
+          "method": "csa2",
+          "answer": "6422662",
+          "output": "100. This number is used in various contexts"
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 1024,
+      "depth": 50.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 50.0,
+      "trials": 2,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "9790719",
+          "output": "**9790719**."
+        },
+        {
+          "method": "csa2",
+          "answer": "9790719",
+          "output": "100. This number is used to determine the"
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 1024,
+      "depth": 100.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 100.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "1264676",
+          "output": "**1264676**."
+        },
+        {
+          "method": "csa2",
+          "answer": "1264676",
+          "output": "1264676."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 2048,
+      "depth": 0.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 0.0,
+      "trials": 2,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "9669755",
+          "output": "**9669755**."
+        },
+        {
+          "method": "csa2",
+          "answer": "9669755",
+          "output": "100. This number is often used in various"
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 2048,
+      "depth": 50.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 50.0,
+      "trials": 2,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "3224408",
+          "output": "**3224408**."
+        },
+        {
+          "method": "csa2",
+          "answer": "3224408",
+          "output": "1000. This number is used to determine"
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 2048,
+      "depth": 100.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 100.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "1090742",
+          "output": "**1090742**."
+        },
+        {
+          "method": "csa2",
+          "answer": "1090742",
+          "output": "1090742."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 4096,
+      "depth": 0.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 0.0,
+      "trials": 2,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "6264504",
+          "output": "**6264504**."
+        },
+        {
+          "method": "csa2",
+          "answer": "6264504",
+          "output": "100."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 4096,
+      "depth": 50.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 50.0,
+      "trials": 2,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "6403541",
+          "output": "**6403541**."
+        },
+        {
+          "method": "csa2",
+          "answer": "6403541",
+          "output": "1000. This number is used to describe"
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 4096,
+      "depth": 100.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 100.0,
+      "trials": 2,
+      "correct": 2,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "8002280",
+          "output": "**8002280**. This number"
+        },
+        {
+          "method": "csa2",
+          "answer": "8002280",
+          "output": "8002280."
+        }
+      ]
+    }
+  ],
+  "speed": [
+    {
+      "method": "native",
+      "context": 1024,
+      "decode_tokens": 64,
+      "prefill_ms_median": 128.5327998921275,
+      "prefill_tokens_per_s": 7966.838043358603,
+      "decode_ms_per_token_median": 35.96322187513579,
+      "decode_ms_per_token_std": 0.678627284326866,
+      "decode_tokens_per_s": 27.806184981757124
+    },
+    {
+      "method": "csa2",
+      "context": 1024,
+      "decode_tokens": 64,
+      "prefill_ms_median": 1209.0045001823455,
+      "prefill_tokens_per_s": 846.9778233625742,
+      "decode_ms_per_token_median": 94.59076718485449,
+      "decode_ms_per_token_std": 5.685486173103103,
+      "decode_tokens_per_s": 10.571856321301897
+    },
+    {
+      "method": "native",
+      "context": 2048,
+      "decode_tokens": 64,
+      "prefill_ms_median": 263.4969998616725,
+      "prefill_tokens_per_s": 7772.384509406689,
+      "decode_ms_per_token_median": 35.017662499740254,
+      "decode_ms_per_token_std": 0.6841376162094311,
+      "decode_tokens_per_s": 28.557017476749557
+    },
+    {
+      "method": "csa2",
+      "context": 2048,
+      "decode_tokens": 64,
+      "prefill_ms_median": 2321.1808998603374,
+      "prefill_tokens_per_s": 882.3095175921986,
+      "decode_ms_per_token_median": 94.6715046884492,
+      "decode_ms_per_token_std": 2.4324036318101756,
+      "decode_tokens_per_s": 10.562840458603265
+    },
+    {
+      "method": "native",
+      "context": 4096,
+      "decode_tokens": 64,
+      "prefill_ms_median": 602.2586999461055,
+      "prefill_tokens_per_s": 6801.064061617607,
+      "decode_ms_per_token_median": 35.752715626585996,
+      "decode_ms_per_token_std": 0.06829014466611612,
+      "decode_tokens_per_s": 27.969903333899264
+    },
+    {
+      "method": "csa2",
+      "context": 4096,
+      "decode_tokens": 64,
+      "prefill_ms_median": 4604.657399933785,
+      "prefill_tokens_per_s": 889.5341486337073,
+      "decode_ms_per_token_median": 94.5380890625529,
+      "decode_ms_per_token_std": 1.0136774073122259,
+      "decode_tokens_per_s": 10.577747127280427
+    }
+  ],
+  "routing": [
+    {
+      "layer": 2,
+      "mode": "full",
+      "reference_top_k": 237568,
+      "matched_top_k": 237568,
+      "selected_entries": 237568,
+      "eligible_entries": 1843200,
+      "valid_scored_entries": 1843200,
+      "dot_products_per_head": 3932160,
+      "teacher_eligible_mass": 1118.85595703125,
+      "teacher_candidate_mass": 1118.85595703125,
+      "teacher_selected_mass": 439.06947326660156,
+      "recall_at_k_vs_full_scan": 1.0,
+      "scored_fraction_of_entries": 1.0,
+      "read_fraction_of_entries": 0.1288888888888889,
+      "teacher_candidate_mass_fraction": 1.0,
+      "teacher_selected_mass_fraction": 0.39242716679242584
+    },
+    {
+      "layer": 4,
+      "mode": "reindex",
+      "reference_top_k": 237568,
+      "matched_top_k": 116743,
+      "selected_entries": 237568,
+      "eligible_entries": 1843200,
+      "valid_scored_entries": 447104,
+      "dot_products_per_head": 524288,
+      "teacher_eligible_mass": 2385.54833984375,
+      "teacher_candidate_mass": 2185.0986328125,
+      "teacher_selected_mass": 2158.8524169921875,
+      "recall_at_k_vs_full_scan": 0.49140877559267243,
+      "scored_fraction_of_entries": 0.24256944444444445,
+      "read_fraction_of_entries": 0.1288888888888889,
+      "teacher_candidate_mass_fraction": 0.9159733199770836,
+      "teacher_selected_mass_fraction": 0.9049711468574094
+    },
+    {
+      "layer": 6,
+      "mode": "reindex",
+      "reference_top_k": 237568,
+      "matched_top_k": 116225,
+      "selected_entries": 237568,
+      "eligible_entries": 1843200,
+      "valid_scored_entries": 447104,
+      "dot_products_per_head": 524288,
+      "teacher_eligible_mass": 2357.6549072265625,
+      "teacher_candidate_mass": 1970.2076416015625,
+      "teacher_selected_mass": 1891.0348510742188,
+      "recall_at_k_vs_full_scan": 0.4892283472521552,
+      "scored_fraction_of_entries": 0.24256944444444445,
+      "read_fraction_of_entries": 0.1288888888888889,
+      "teacher_candidate_mass_fraction": 0.8356641319993793,
+      "teacher_selected_mass_fraction": 0.8020829703608938
+    },
+    {
+      "layer": 8,
+      "mode": "full",
+      "reference_top_k": 237568,
+      "matched_top_k": 237568,
+      "selected_entries": 237568,
+      "eligible_entries": 1843200,
+      "valid_scored_entries": 1843200,
+      "dot_products_per_head": 3932160,
+      "teacher_eligible_mass": 2492.0347900390625,
+      "teacher_candidate_mass": 2492.0347900390625,
+      "teacher_selected_mass": 2125.49267578125,
+      "recall_at_k_vs_full_scan": 1.0,
+      "scored_fraction_of_entries": 1.0,
+      "read_fraction_of_entries": 0.1288888888888889,
+      "teacher_candidate_mass_fraction": 1.0,
+      "teacher_selected_mass_fraction": 0.8529145276290195
+    },
+    {
+      "layer": 10,
+      "mode": "reindex",
+      "reference_top_k": 237568,
+      "matched_top_k": 129796,
+      "selected_entries": 237568,
+      "eligible_entries": 1843200,
+      "valid_scored_entries": 447104,
+      "dot_products_per_head": 524288,
+      "teacher_eligible_mass": 1828.9528198242188,
+      "teacher_candidate_mass": 1608.7855224609375,
+      "teacher_selected_mass": 1579.6822509765625,
+      "recall_at_k_vs_full_scan": 0.5463530441810345,
+      "scored_fraction_of_entries": 0.24256944444444445,
+      "read_fraction_of_entries": 0.1288888888888889,
+      "teacher_candidate_mass_fraction": 0.8796211170802964,
+      "teacher_selected_mass_fraction": 0.8637085844173861
+    },
+    {
+      "layer": 12,
+      "mode": "reindex",
+      "reference_top_k": 237568,
+      "matched_top_k": 129871,
+      "selected_entries": 237568,
+      "eligible_entries": 1843200,
+      "valid_scored_entries": 447104,
+      "dot_products_per_head": 524288,
+      "teacher_eligible_mass": 2079.6346435546875,
+      "teacher_candidate_mass": 1734.0899047851562,
+      "teacher_selected_mass": 1675.5305786132812,
+      "recall_at_k_vs_full_scan": 0.5466687432650862,
+      "scored_fraction_of_entries": 0.24256944444444445,
+      "read_fraction_of_entries": 0.1288888888888889,
+      "teacher_candidate_mass_fraction": 0.8338435360074129,
+      "teacher_selected_mass_fraction": 0.805685067714261
+    },
+    {
+      "layer": 14,
+      "mode": "full",
+      "reference_top_k": 237568,
+      "matched_top_k": 237568,
+      "selected_entries": 237568,
+      "eligible_entries": 1843200,
+      "valid_scored_entries": 1843200,
+      "dot_products_per_head": 3932160,
+      "teacher_eligible_mass": 2019.609619140625,
+      "teacher_candidate_mass": 2019.609619140625,
+      "teacher_selected_mass": 1676.5418090820312,
+      "recall_at_k_vs_full_scan": 1.0,
+      "scored_fraction_of_entries": 1.0,
+      "read_fraction_of_entries": 0.1288888888888889,
+      "teacher_candidate_mass_fraction": 1.0,
+      "teacher_selected_mass_fraction": 0.8301316220683409
+    },
+    {
+      "layer": 16,
+      "mode": "reindex",
+      "reference_top_k": 237568,
+      "matched_top_k": 124867,
+      "selected_entries": 237568,
+      "eligible_entries": 1843200,
+      "valid_scored_entries": 447104,
+      "dot_products_per_head": 524288,
+      "teacher_eligible_mass": 2364.7667236328125,
+      "teacher_candidate_mass": 1920.1787719726562,
+      "teacher_selected_mass": 1822.0007934570312,
+      "recall_at_k_vs_full_scan": 0.5256053003771551,
+      "scored_fraction_of_entries": 0.24256944444444445,
+      "read_fraction_of_entries": 0.1288888888888889,
+      "teacher_candidate_mass_fraction": 0.8119950068575181,
+      "teacher_selected_mass_fraction": 0.7704780244277242
+    },
+    {
+      "layer": 18,
+      "mode": "reindex",
+      "reference_top_k": 237568,
+      "matched_top_k": 107145,
+      "selected_entries": 237568,
+      "eligible_entries": 1843200,
+      "valid_scored_entries": 447104,
+      "dot_products_per_head": 524288,
+      "teacher_eligible_mass": 2550.3326416015625,
+      "teacher_candidate_mass": 2071.312255859375,
+      "teacher_selected_mass": 1919.71826171875,
+      "recall_at_k_vs_full_scan": 0.4510077114762931,
+      "scored_fraction_of_entries": 0.24256944444444445,
+      "read_fraction_of_entries": 0.1288888888888889,
+      "teacher_candidate_mass_fraction": 0.8121733698858313,
+      "teacher_selected_mass_fraction": 0.7527324986568034
+    },
+    {
+      "layer": 20,
+      "mode": "full",
+      "reference_top_k": 237568,
+      "matched_top_k": 237568,
+      "selected_entries": 237568,
+      "eligible_entries": 1843200,
+      "valid_scored_entries": 1843200,
+      "dot_products_per_head": 3932160,
+      "teacher_eligible_mass": 2871.416259765625,
+      "teacher_candidate_mass": 2871.416259765625,
+      "teacher_selected_mass": 2433.926025390625,
+      "recall_at_k_vs_full_scan": 1.0,
+      "scored_fraction_of_entries": 1.0,
+      "read_fraction_of_entries": 0.1288888888888889,
+      "teacher_candidate_mass_fraction": 1.0,
+      "teacher_selected_mass_fraction": 0.8476395636170461
+    },
+    {
+      "layer": 22,
+      "mode": "reindex",
+      "reference_top_k": 237568,
+      "matched_top_k": 97736,
+      "selected_entries": 237568,
+      "eligible_entries": 1843200,
+      "valid_scored_entries": 447104,
+      "dot_products_per_head": 524288,
+      "teacher_eligible_mass": 3059.132080078125,
+      "teacher_candidate_mass": 2680.2586669921875,
+      "teacher_selected_mass": 2604.2490234375,
+      "recall_at_k_vs_full_scan": 0.41140220905172414,
+      "scored_fraction_of_entries": 0.24256944444444445,
+      "read_fraction_of_entries": 0.1288888888888889,
+      "teacher_candidate_mass_fraction": 0.8761500310649347,
+      "teacher_selected_mass_fraction": 0.8513032308729187
+    },
+    {
+      "layer": 24,
+      "mode": "reindex",
+      "reference_top_k": 237568,
+      "matched_top_k": 94811,
+      "selected_entries": 237568,
+      "eligible_entries": 1843200,
+      "valid_scored_entries": 447104,
+      "dot_products_per_head": 524288,
+      "teacher_eligible_mass": 3235.2239990234375,
+      "teacher_candidate_mass": 2948.95361328125,
+      "teacher_selected_mass": 2894.35498046875,
+      "recall_at_k_vs_full_scan": 0.3990899447737069,
+      "scored_fraction_of_entries": 0.24256944444444445,
+      "read_fraction_of_entries": 0.1288888888888889,
+      "teacher_candidate_mass_fraction": 0.9115145084765076,
+      "teacher_selected_mass_fraction": 0.8946382016646823
+    },
+    {
+      "layer": 26,
+      "mode": "full",
+      "reference_top_k": 237568,
+      "matched_top_k": 237568,
+      "selected_entries": 237568,
+      "eligible_entries": 1843200,
+      "valid_scored_entries": 1843200,
+      "dot_products_per_head": 3932160,
+      "teacher_eligible_mass": 3089.37109375,
+      "teacher_candidate_mass": 3089.37109375,
+      "teacher_selected_mass": 2516.2239990234375,
+      "recall_at_k_vs_full_scan": 1.0,
+      "scored_fraction_of_entries": 1.0,
+      "read_fraction_of_entries": 0.1288888888888889,
+      "teacher_candidate_mass_fraction": 1.0,
+      "teacher_selected_mass_fraction": 0.8144777440670444
+    }
+  ]
+}

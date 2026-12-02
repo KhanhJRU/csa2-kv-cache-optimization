@@ -1,0 +1,3 @@
+# Keep the CUDA-enabled PyTorch shipped by Colab (tested CPU API with torch 2.6).
+transformers==4.51.3
+datasets==3.6.0
