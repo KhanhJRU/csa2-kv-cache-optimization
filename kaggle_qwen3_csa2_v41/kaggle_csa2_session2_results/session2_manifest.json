@@ -1,0 +1,26 @@
+{
+  "session": 2,
+  "smoke_test": false,
+  "base_model": "Qwen/Qwen3-0.6B-Base",
+  "base_revision": null,
+  "shared_data_sha256": "29306674cbf5774bf9cdd00a6d1a972e0d26171131c7b13d44abe92407a55452",
+  "total_wall_minutes": 585.04,
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "runs": [
+    {
+      "name": "E_v41_3dim_fp8",
+      "gpu": "cuda:0",
+      "train_minutes": 541.32,
+      "ok": true
+    },
+    {
+      "name": "F_v41_3dim_fp4",
+      "gpu": "cuda:1",
+      "train_minutes": 542.82,
+      "ok": true
+    }
+  ]
+}

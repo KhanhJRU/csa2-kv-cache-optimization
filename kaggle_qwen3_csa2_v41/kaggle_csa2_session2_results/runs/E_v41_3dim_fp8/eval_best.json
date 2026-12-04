@@ -1,0 +1,1480 @@
+{
+  "label": "E_v41_3dim_fp8",
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "base_revision": null,
+  "checkpoint": "/kaggle/working/runs_session2/E_v41_3dim_fp8/best.pt",
+  "device": "cuda:0",
+  "gpu": "Tesla T4",
+  "dtype": "torch.float16",
+  "pytorch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "adapter_config": {
+    "m": 1,
+    "top_k": 64,
+    "window": 128,
+    "index_heads": 4,
+    "index_dim": 32,
+    "block_size": 8,
+    "top_blocks": 64,
+    "latent_dim": 512,
+    "hierarchy": true,
+    "chunk_size": 128,
+    "layer_modes": [
+      "swa",
+      "swa",
+      "full",
+      "reuse",
+      "reuse",
+      "reuse",
+      "reuse",
+      "reuse",
+      "full",
+      "reuse",
+      "reuse",
+      "reuse",
+      "reuse",
+      "reuse",
+      "full",
+      "reuse",
+      "reuse",
+      "reuse",
+      "reindex",
+      "reuse",
+      "reuse",
+      "reuse",
+      "reindex",
+      "reuse",
+      "reuse",
+      "reindex",
+      "reuse",
+      "reuse"
+    ],
+    "lora_rank": 8,
+    "pooling": "gated",
+    "kv_fp8": true,
+    "layer_m": [
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "kv_quant": "fp8",
+    "compressor_norm": true,
+    "learnable_sink": true
+  },
+  "complete": true,
+  "kv_summary": {
+    "dtype_bytes": 2,
+    "native_bytes_per_token": 114688,
+    "csa2_bytes_per_token": 1184.0,
+    "max_tokens_native_in_4GiB": 37449,
+    "max_tokens_csa2_in_4GiB": 3615065,
+    "asymptotic_compression": 96.86486486486487
+  },
+  "kv": [
+    {
+      "method": "native",
+      "context": 1024,
+      "measured_cache_bytes": 117440512,
+      "measured_bytes_per_token": 114688.0,
+      "prefill_peak_allocated_bytes": 1542476800,
+      "analytic_native_bytes": 117440512
+    },
+    {
+      "method": "csa2",
+      "context": 1024,
+      "measured_cache_bytes": 15941632,
+      "measured_bytes_per_token": 15568.0,
+      "prefill_peak_allocated_bytes": 1461715456,
+      "analytic": {
+        "native_dense": 0,
+        "local_windows": 14729216,
+        "global_main": 1081344,
+        "global_indexer_k": 131072,
+        "total": 15941632,
+        "native_reference": 117440512,
+        "compression_ratio": 7.366906474820144,
+        "saving_fraction": 0.8642578125
+      }
+    },
+    {
+      "method": "native",
+      "context": 2048,
+      "measured_cache_bytes": 234881024,
+      "measured_bytes_per_token": 114688.0,
+      "prefill_peak_allocated_bytes": 2178470912,
+      "analytic_native_bytes": 234881024
+    },
+    {
+      "method": "csa2",
+      "context": 2048,
+      "measured_cache_bytes": 17154048,
+      "measured_bytes_per_token": 8376.0,
+      "prefill_peak_allocated_bytes": 1487389184,
+      "analytic": {
+        "native_dense": 0,
+        "local_windows": 14729216,
+        "global_main": 2162688,
+        "global_indexer_k": 262144,
+        "total": 17154048,
+        "native_reference": 234881024,
+        "compression_ratio": 13.692454632282713,
+        "saving_fraction": 0.9269670758928571
+      }
+    },
+    {
+      "method": "native",
+      "context": 4096,
+      "measured_cache_bytes": 469762048,
+      "measured_bytes_per_token": 114688.0,
+      "prefill_peak_allocated_bytes": 4381594624,
+      "analytic_native_bytes": 469762048
+    },
+    {
+      "method": "csa2",
+      "context": 4096,
+      "measured_cache_bytes": 19578880,
+      "measured_bytes_per_token": 4780.0,
+      "prefill_peak_allocated_bytes": 1539129856,
+      "analytic": {
+        "native_dense": 0,
+        "local_windows": 14729216,
+        "global_main": 4325376,
+        "global_indexer_k": 524288,
+        "total": 19578880,
+        "native_reference": 469762048,
+        "compression_ratio": 23.993305439330545,
+        "saving_fraction": 0.9583217075892857
+      }
+    },
+    {
+      "method": "native",
+      "context": 8192,
+      "measured_cache_bytes": 939524096,
+      "measured_bytes_per_token": 114688.0,
+      "prefill_peak_allocated_bytes": 12512384000,
+      "analytic_native_bytes": 939524096
+    },
+    {
+      "method": "csa2",
+      "context": 8192,
+      "measured_cache_bytes": 24428544,
+      "measured_bytes_per_token": 2982.0,
+      "prefill_peak_allocated_bytes": 1642611200,
+      "analytic": {
+        "native_dense": 0,
+        "local_windows": 14729216,
+        "global_main": 8650752,
+        "global_indexer_k": 1048576,
+        "total": 24428544,
+        "native_reference": 939524096,
+        "compression_ratio": 38.460093896713616,
+        "saving_fraction": 0.9739990234375
+      }
+    }
+  ],
+  "quality": [
+    {
+      "dataset": "wikitext",
+      "length": 1024,
+      "segments": 6,
+      "tokens_sha256": "426af7ff61ded875bc33b40f255ceb8a5ec2714f92cb0d002380552633e3c2d6",
+      "all": {
+        "scored_tokens": 6138,
+        "utf8_bytes": 26976.0,
+        "native_nll": 2.7691600397557568,
+        "native_ppl": 15.945235019770626,
+        "native_bpb": 0.9090168341391316,
+        "native_accuracy": 0.46171391332681655,
+        "csa2_nll": 3.1819870903211545,
+        "csa2_ppl": 24.09458412940327,
+        "csa2_bpb": 1.044533284313334,
+        "csa2_accuracy": 0.40599543825350276,
+        "kl_native_to_csa2": 0.44177398611982566,
+        "top1_agreement": 0.7205930270446399,
+        "delta_bpb": 0.13551645017420233
+      },
+      "beyond_window": {
+        "scored_tokens": 5376,
+        "utf8_bytes": 23651.0,
+        "native_nll": 2.692160055521079,
+        "native_ppl": 14.763531550928422,
+        "native_bpb": 0.8828464339087913,
+        "native_accuracy": 0.4728422619047619,
+        "csa2_nll": 3.157108113921998,
+        "csa2_ppl": 23.502530916417548,
+        "csa2_bpb": 1.035317953746648,
+        "csa2_accuracy": 0.40904017857142855,
+        "kl_native_to_csa2": 0.4966064918658184,
+        "top1_agreement": 0.6982886904761905,
+        "delta_bpb": 0.15247151983785667
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 3.1943155413375734,
+          "csa2_nll": 3.3134857218937555,
+          "kl": 0.18280789808328754
+        },
+        {
+          "position_end": 512,
+          "native_nll": 2.652674304543756,
+          "csa2_nll": 3.0726128205034704,
+          "kl": 0.43232004201824736
+        },
+        {
+          "position_end": 768,
+          "native_nll": 2.5260269972850984,
+          "csa2_nll": 3.128140487368872,
+          "kl": 0.6402705834749298
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 2.7033663090962103,
+          "csa2_nll": 3.213833732464392,
+          "kl": 0.5119716304510066
+        }
+      ]
+    },
+    {
+      "dataset": "wikitext",
+      "length": 2048,
+      "segments": 6,
+      "tokens_sha256": "d5ca3fc0d6d634924f1a4ae09ff49cc0a3c0477df8a31de209e56fb02bc88e51",
+      "all": {
+        "scored_tokens": 12282,
+        "utf8_bytes": 51446.0,
+        "native_nll": 2.498542016037716,
+        "native_ppl": 12.164745021866334,
+        "native_bpb": 0.8605550859058662,
+        "native_accuracy": 0.4957661618628888,
+        "csa2_nll": 3.0624982223160617,
+        "csa2_ppl": 21.3809047505986,
+        "csa2_bpb": 1.0547945177128364,
+        "csa2_accuracy": 0.4204526950008142,
+        "kl_native_to_csa2": 0.5652708462352797,
+        "top1_agreement": 0.6878358573522227,
+        "delta_bpb": 0.19423943180697023
+      },
+      "beyond_window": {
+        "scored_tokens": 11520,
+        "utf8_bytes": 48326.0,
+        "native_nll": 2.4582213309511074,
+        "native_ppl": 11.684011058042094,
+        "native_bpb": 0.8454095537709237,
+        "native_accuracy": 0.5004340277777778,
+        "csa2_nll": 3.0571587604645893,
+        "csa2_ppl": 21.267046466820947,
+        "csa2_bpb": 1.0513907722423241,
+        "csa2_accuracy": 0.4206597222222222,
+        "kl_native_to_csa2": 0.5990238941377811,
+        "top1_agreement": 0.6759548611111111,
+        "delta_bpb": 0.20598121847140038
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 2.952846957355261,
+          "csa2_nll": 3.102106129977097,
+          "kl": 0.18396571983358476
+        },
+        {
+          "position_end": 512,
+          "native_nll": 2.420535032878971,
+          "csa2_nll": 2.8761545763447836,
+          "kl": 0.47027252342026077
+        },
+        {
+          "position_end": 768,
+          "native_nll": 2.4714811121105584,
+          "csa2_nll": 3.1283678664654437,
+          "kl": 0.679791315453862
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 2.5558522991179466,
+          "csa2_nll": 3.148631574584011,
+          "kl": 0.5803908645352559
+        },
+        {
+          "position_end": 1280,
+          "native_nll": 2.3374122023887725,
+          "csa2_nll": 3.197033444220845,
+          "kl": 0.8666383901712488
+        },
+        {
+          "position_end": 1536,
+          "native_nll": 2.2196749988306337,
+          "csa2_nll": 2.8665659056062887,
+          "kl": 0.619249018259822
+        },
+        {
+          "position_end": 1792,
+          "native_nll": 2.4727367108083436,
+          "csa2_nll": 3.099722961731563,
+          "kl": 0.6050180815627542
+        },
+        {
+          "position_end": 2048,
+          "native_nll": 2.558029186571138,
+          "csa2_nll": 3.081477457234861,
+          "kl": 0.5166509351176454
+        }
+      ]
+    },
+    {
+      "dataset": "wikitext",
+      "length": 4096,
+      "segments": 6,
+      "tokens_sha256": "77c1d00361b4ea31aa18564cbc86f25e57a653fc5d2f6c94a1bc310b61afd340",
+      "all": {
+        "scored_tokens": 24570,
+        "utf8_bytes": 100273.0,
+        "native_nll": 2.390361843478041,
+        "native_ppl": 10.917443634189802,
+        "native_bpb": 0.8450051087687354,
+        "native_accuracy": 0.5008954008954009,
+        "csa2_nll": 3.0073645505870954,
+        "csa2_ppl": 20.234003901184305,
+        "csa2_bpb": 1.0631187140598415,
+        "csa2_accuracy": 0.4239316239316239,
+        "kl_native_to_csa2": 0.6255699150656151,
+        "top1_agreement": 0.6765160765160765,
+        "delta_bpb": 0.21811360529110613
+      },
+      "beyond_window": {
+        "scored_tokens": 23808,
+        "utf8_bytes": 97195.0,
+        "native_nll": 2.367401423024909,
+        "native_ppl": 10.669630373181402,
+        "native_bpb": 0.836614587939506,
+        "native_accuracy": 0.5026461693548387,
+        "csa2_nll": 3.0031754747808694,
+        "csa2_ppl": 20.149419414086204,
+        "csa2_bpb": 1.0612904038612603,
+        "csa2_accuracy": 0.42355510752688175,
+        "kl_native_to_csa2": 0.6437471909129383,
+        "top1_agreement": 0.6700268817204301,
+        "delta_bpb": 0.22467581592175423
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 2.8898782074320835,
+          "csa2_nll": 3.049983036216313,
+          "kl": 0.218442842981568
+        },
+        {
+          "position_end": 512,
+          "native_nll": 2.1757613655355805,
+          "csa2_nll": 2.7158323898568475,
+          "kl": 0.5275203634800789
+        },
+        {
+          "position_end": 768,
+          "native_nll": 2.2563818060964493,
+          "csa2_nll": 2.994743149209777,
+          "kl": 0.7272740462201123
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 2.4338178186911343,
+          "csa2_nll": 3.0874422725029262,
+          "kl": 0.6339803843108314
+        },
+        {
+          "position_end": 1280,
+          "native_nll": 2.3714403040856,
+          "csa2_nll": 3.104226733922919,
+          "kl": 0.7759226483502933
+        },
+        {
+          "position_end": 1536,
+          "native_nll": 2.2425932567099687,
+          "csa2_nll": 2.922936623807042,
+          "kl": 0.6758602801136107
+        },
+        {
+          "position_end": 1792,
+          "native_nll": 2.4748739178322694,
+          "csa2_nll": 3.0113111328596838,
+          "kl": 0.5375365279434922
+        },
+        {
+          "position_end": 2048,
+          "native_nll": 2.5110111035328657,
+          "csa2_nll": 3.1059717420956097,
+          "kl": 0.6031927391508892
+        },
+        {
+          "position_end": 2304,
+          "native_nll": 2.384206749977807,
+          "csa2_nll": 3.0231257009030323,
+          "kl": 0.6540029889131915
+        },
+        {
+          "position_end": 2560,
+          "native_nll": 2.4997331190336425,
+          "csa2_nll": 3.0781990622391504,
+          "kl": 0.5988715413516653
+        },
+        {
+          "position_end": 2816,
+          "native_nll": 2.405596816025733,
+          "csa2_nll": 3.060812380185174,
+          "kl": 0.6081353488530681
+        },
+        {
+          "position_end": 3072,
+          "native_nll": 2.346439948485036,
+          "csa2_nll": 2.964237729871082,
+          "kl": 0.6126551639073282
+        },
+        {
+          "position_end": 3328,
+          "native_nll": 2.164022876917175,
+          "csa2_nll": 2.9542545785249956,
+          "kl": 0.8075978353560392
+        },
+        {
+          "position_end": 3584,
+          "native_nll": 2.260783971265288,
+          "csa2_nll": 2.873389369167588,
+          "kl": 0.6668952974868981
+        },
+        {
+          "position_end": 3840,
+          "native_nll": 2.3882399680582593,
+          "csa2_nll": 3.1049484741884092,
+          "kl": 0.7012534516019997
+        },
+        {
+          "position_end": 4096,
+          "native_nll": 2.441206879391304,
+          "csa2_nll": 3.066650017698879,
+          "kl": 0.6601121114835324
+        }
+      ]
+    },
+    {
+      "dataset": "pg19",
+      "length": 1024,
+      "segments": 6,
+      "tokens_sha256": "a7265454933529f64a49bb6d5c993c69b684c4656a9e069090f26a57bd8a5018",
+      "all": {
+        "scored_tokens": 6138,
+        "utf8_bytes": 24068.0,
+        "native_nll": 3.240595156432974,
+        "native_ppl": 25.548922829169346,
+        "native_bpb": 1.1923017977316146,
+        "native_accuracy": 0.4014336917562724,
+        "csa2_nll": 3.544822639887936,
+        "csa2_ppl": 34.633542188578,
+        "csa2_bpb": 1.304235241414838,
+        "csa2_accuracy": 0.3618442489410231,
+        "kl_native_to_csa2": 0.31303273677677823,
+        "top1_agreement": 0.7238514173998045,
+        "delta_bpb": 0.11193344368322333
+      },
+      "beyond_window": {
+        "scored_tokens": 5376,
+        "utf8_bytes": 20939.0,
+        "native_nll": 3.1782147873901323,
+        "native_ppl": 24.003863279915194,
+        "native_bpb": 1.177229417603234,
+        "native_accuracy": 0.4099702380952381,
+        "csa2_nll": 3.5196815350017507,
+        "csa2_ppl": 33.77367101892372,
+        "csa2_bpb": 1.3037107057831925,
+        "csa2_accuracy": 0.3638392857142857,
+        "kl_native_to_csa2": 0.35067438539005735,
+        "top1_agreement": 0.7021949404761905,
+        "delta_bpb": 0.1264812881799584
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 3.433473811058491,
+          "csa2_nll": 3.576429690161376,
+          "kl": 0.15869088788137256
+        },
+        {
+          "position_end": 512,
+          "native_nll": 3.3066512110579303,
+          "csa2_nll": 3.575822892039279,
+          "kl": 0.3129000474499624
+        },
+        {
+          "position_end": 768,
+          "native_nll": 3.1210632267113354,
+          "csa2_nll": 3.4653247645996337,
+          "kl": 0.3602010914257268
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 3.10064569933736,
+          "csa2_nll": 3.561779450292097,
+          "kl": 0.4207597289130836
+        }
+      ]
+    },
+    {
+      "dataset": "pg19",
+      "length": 2048,
+      "segments": 6,
+      "tokens_sha256": "130be44873a1e531c08d3d0a98cb737cb3bf60a8adc5d2f9fe7f522b8a709be8",
+      "all": {
+        "scored_tokens": 12282,
+        "utf8_bytes": 49527.0,
+        "native_nll": 3.1293668571594204,
+        "native_ppl": 22.859501629834952,
+        "native_bpb": 1.1195876222729209,
+        "native_accuracy": 0.4076697606253053,
+        "csa2_nll": 3.4715139996572706,
+        "csa2_ppl": 32.185434312234705,
+        "csa2_bpb": 1.2419969540073137,
+        "csa2_accuracy": 0.3593877218694024,
+        "kl_native_to_csa2": 0.3638891415430704,
+        "top1_agreement": 0.6989903924442273,
+        "delta_bpb": 0.12240933173439283
+      },
+      "beyond_window": {
+        "scored_tokens": 11520,
+        "utf8_bytes": 46398.0,
+        "native_nll": 3.0928874124717796,
+        "native_ppl": 22.04062656614896,
+        "native_bpb": 1.1078778219891108,
+        "native_accuracy": 0.41206597222222224,
+        "csa2_nll": 3.4549280383540344,
+        "csa2_ppl": 31.656010581681734,
+        "csa2_bpb": 1.2375614239387394,
+        "csa2_accuracy": 0.3602430555555556,
+        "kl_native_to_csa2": 0.3848283162913156,
+        "top1_agreement": 0.6871527777777777,
+        "delta_bpb": 0.12968360194962858
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 3.43341678567856,
+          "csa2_nll": 3.5764059232653076,
+          "kl": 0.1586413013422335
+        },
+        {
+          "position_end": 512,
+          "native_nll": 3.3065707994709137,
+          "csa2_nll": 3.5756682414608654,
+          "kl": 0.31273795754721806
+        },
+        {
+          "position_end": 768,
+          "native_nll": 3.1210208914206397,
+          "csa2_nll": 3.465172391492312,
+          "kl": 0.3601979543164215
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 3.111274547677454,
+          "csa2_nll": 3.571640835020157,
+          "kl": 0.4199402146413315
+        },
+        {
+          "position_end": 1280,
+          "native_nll": 3.1118619953781526,
+          "csa2_nll": 3.4669919843282933,
+          "kl": 0.4084058601616694
+        },
+        {
+          "position_end": 1536,
+          "native_nll": 2.86065102334414,
+          "csa2_nll": 3.252392983459638,
+          "kl": 0.38955209538601804
+        },
+        {
+          "position_end": 1792,
+          "native_nll": 3.0667896903205,
+          "csa2_nll": 3.4362272764669037,
+          "kl": 0.42402826816711087
+        },
+        {
+          "position_end": 2048,
+          "native_nll": 3.0229333681686303,
+          "csa2_nll": 3.427440198478833,
+          "kl": 0.43789858015212674
+        }
+      ]
+    },
+    {
+      "dataset": "pg19",
+      "length": 4096,
+      "segments": 6,
+      "tokens_sha256": "4867956dca923ef2cbcef799ec02ce00f0596aca8f1327a37577ee8a6ad71145",
+      "all": {
+        "scored_tokens": 24570,
+        "utf8_bytes": 99424.0,
+        "native_nll": 3.0379455630153887,
+        "native_ppl": 20.862338817520012,
+        "native_bpb": 1.0830997393695136,
+        "native_accuracy": 0.41383801383801383,
+        "csa2_nll": 3.4322415613148056,
+        "csa2_ppl": 30.945932266933838,
+        "csa2_bpb": 1.2236756266374373,
+        "csa2_accuracy": 0.3598290598290598,
+        "kl_native_to_csa2": 0.4084657815306898,
+        "top1_agreement": 0.6789580789580789,
+        "delta_bpb": 0.1405758872679237
+      },
+      "beyond_window": {
+        "scored_tokens": 23808,
+        "utf8_bytes": 96295.0,
+        "native_nll": 3.0173555749248324,
+        "native_ppl": 20.437175583164034,
+        "native_bpb": 1.0762674530921974,
+        "native_accuracy": 0.41616263440860213,
+        "csa2_nll": 3.4229569805743365,
+        "csa2_ppl": 30.65994196468122,
+        "csa2_bpb": 1.2209423450594399,
+        "csa2_accuracy": 0.3602570564516129,
+        "kl_native_to_csa2": 0.4200225446566604,
+        "top1_agreement": 0.6725890456989247,
+        "delta_bpb": 0.14467489196724248
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 3.433704214379967,
+          "csa2_nll": 3.5765450848487794,
+          "kl": 0.15865286331080597
+        },
+        {
+          "position_end": 512,
+          "native_nll": 3.3065421171527114,
+          "csa2_nll": 3.5755234637332287,
+          "kl": 0.31279172245935644
+        },
+        {
+          "position_end": 768,
+          "native_nll": 3.120991035676429,
+          "csa2_nll": 3.465113132748975,
+          "kl": 0.36011150348140336
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 3.1111937793160345,
+          "csa2_nll": 3.5720974674273833,
+          "kl": 0.4198122211501622
+        },
+        {
+          "position_end": 1280,
+          "native_nll": 3.111630163485968,
+          "csa2_nll": 3.4667066595688802,
+          "kl": 0.4081310209552669
+        },
+        {
+          "position_end": 1536,
+          "native_nll": 2.860791176457179,
+          "csa2_nll": 3.2526244550973615,
+          "kl": 0.38957576186077364
+        },
+        {
+          "position_end": 1792,
+          "native_nll": 3.0666018971065796,
+          "csa2_nll": 3.4363162092960238,
+          "kl": 0.4242258666885827
+        },
+        {
+          "position_end": 2048,
+          "native_nll": 3.0203563119617485,
+          "csa2_nll": 3.4227557012341947,
+          "kl": 0.4375408443798747
+        },
+        {
+          "position_end": 2304,
+          "native_nll": 3.015331135915074,
+          "csa2_nll": 3.474548038535706,
+          "kl": 0.45474922501934617
+        },
+        {
+          "position_end": 2560,
+          "native_nll": 3.0976049306631808,
+          "csa2_nll": 3.493317449091819,
+          "kl": 0.4295721574407594
+        },
+        {
+          "position_end": 2816,
+          "native_nll": 2.8199950079654115,
+          "csa2_nll": 3.293597739519645,
+          "kl": 0.45733133395933123
+        },
+        {
+          "position_end": 3072,
+          "native_nll": 2.859191305889881,
+          "csa2_nll": 3.370890217213519,
+          "kl": 0.5004584446516821
+        },
+        {
+          "position_end": 3328,
+          "native_nll": 3.047508281467477,
+          "csa2_nll": 3.4640514740894823,
+          "kl": 0.43619002796313566
+        },
+        {
+          "position_end": 3584,
+          "native_nll": 2.921799568989416,
+          "csa2_nll": 3.361476832301529,
+          "kl": 0.48363791583013455
+        },
+        {
+          "position_end": 3840,
+          "native_nll": 2.7979845669041965,
+          "csa2_nll": 3.2378962516414354,
+          "kl": 0.426216750546871
+        },
+        {
+          "position_end": 4096,
+          "native_nll": 3.015817075510648,
+          "csa2_nll": 3.45248387623156,
+          "kl": 0.43656460582595386
+        }
+      ]
+    }
+  ],
+  "needle": [
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 1024,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "12507",
+          "output": "12507."
+        },
+        {
+          "method": "csa2",
+          "answer": "12507",
+          "output": "a special key that is used to unlock the door. It"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 1024,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "11618",
+          "output": "11618."
+        },
+        {
+          "method": "csa2",
+          "answer": "11618",
+          "output": "a special key that is used to unlock the door. It"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 1024,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 3,
+      "accuracy": 0.75,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "22078",
+          "output": "22078."
+        },
+        {
+          "method": "csa2",
+          "answer": "22078",
+          "output": "the pass key. The pass key is the pass key."
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 2048,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "47856",
+          "output": "47856."
+        },
+        {
+          "method": "csa2",
+          "answer": "47856",
+          "output": "a password that is used to unlock the computer. The pass"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 2048,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "87456",
+          "output": "87456."
+        },
+        {
+          "method": "csa2",
+          "answer": "87456",
+          "output": "a password that is used to unlock the computer. The pass"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 2048,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "97599",
+          "output": "97599."
+        },
+        {
+          "method": "csa2",
+          "answer": "97599",
+          "output": "97599. Remember it. 9"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 4096,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "97328",
+          "output": "97328."
+        },
+        {
+          "method": "csa2",
+          "answer": "97328",
+          "output": "a special key that is used to remember things that are important"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 4096,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "49433",
+          "output": "49433."
+        },
+        {
+          "method": "csa2",
+          "answer": "49433",
+          "output": "a special key that is used to unlock the door. The"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 4096,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "81344",
+          "output": "81344."
+        },
+        {
+          "method": "csa2",
+          "answer": "81344",
+          "output": "81344. The pass key is"
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 1024,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "6422662",
+          "output": "**6422662**."
+        },
+        {
+          "method": "csa2",
+          "answer": "6422662",
+          "output": "100."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 1024,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "9790719",
+          "output": "**9790719**."
+        },
+        {
+          "method": "csa2",
+          "answer": "9790719",
+          "output": "100."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 1024,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "1264676",
+          "output": "**1264676**."
+        },
+        {
+          "method": "csa2",
+          "answer": "1264676",
+          "output": "1264676."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 2048,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "9669755",
+          "output": "**9669755**."
+        },
+        {
+          "method": "csa2",
+          "answer": "9669755",
+          "output": "100."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 2048,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "3224408",
+          "output": "**3224408**."
+        },
+        {
+          "method": "csa2",
+          "answer": "3224408",
+          "output": "1000."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 2048,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "1090742",
+          "output": "**1090742**."
+        },
+        {
+          "method": "csa2",
+          "answer": "1090742",
+          "output": "1090742."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 4096,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "6264504",
+          "output": "**6264504**."
+        },
+        {
+          "method": "csa2",
+          "answer": "6264504",
+          "output": "10."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 4096,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "6403541",
+          "output": "**6403541**."
+        },
+        {
+          "method": "csa2",
+          "answer": "6403541",
+          "output": "1000."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 4096,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "8002280",
+          "output": "**8002280**. This number"
+        },
+        {
+          "method": "csa2",
+          "answer": "8002280",
+          "output": "8002280."
+        }
+      ]
+    }
+  ],
+  "speed": [
+    {
+      "method": "native",
+      "context": 1024,
+      "decode_tokens": 64,
+      "prefill_ms_median": 221.71693699783646,
+      "prefill_tokens_per_s": 4618.501472487834,
+      "decode_ms_per_token_median": 38.32253253131057,
+      "decode_ms_per_token_std": 0.2790622158058105,
+      "decode_tokens_per_s": 26.094308855579214
+    },
+    {
+      "method": "csa2",
+      "context": 1024,
+      "decode_tokens": 64,
+      "prefill_ms_median": 1718.8375919940881,
+      "prefill_tokens_per_s": 595.7514571298263,
+      "decode_ms_per_token_median": 88.64932129688441,
+      "decode_ms_per_token_std": 1.460878238782737,
+      "decode_tokens_per_s": 11.280402211439663
+    },
+    {
+      "method": "native",
+      "context": 2048,
+      "decode_tokens": 64,
+      "prefill_ms_median": 692.7620049973484,
+      "prefill_tokens_per_s": 2956.2822227928605,
+      "decode_ms_per_token_median": 38.12702834375159,
+      "decode_ms_per_token_std": 0.8623729089605684,
+      "decode_tokens_per_s": 26.228112796624078
+    },
+    {
+      "method": "csa2",
+      "context": 2048,
+      "decode_tokens": 64,
+      "prefill_ms_median": 3382.5341859992477,
+      "prefill_tokens_per_s": 605.4632081700579,
+      "decode_ms_per_token_median": 89.32441156241566,
+      "decode_ms_per_token_std": 0.30051449234850636,
+      "decode_tokens_per_s": 11.195147916549637
+    },
+    {
+      "method": "native",
+      "context": 4096,
+      "decode_tokens": 64,
+      "prefill_ms_median": 2474.4507920040633,
+      "prefill_tokens_per_s": 1655.3168134261584,
+      "decode_ms_per_token_median": 52.4951107030347,
+      "decode_ms_per_token_std": 0.025987386820366228,
+      "decode_tokens_per_s": 19.049393107426877
+    },
+    {
+      "method": "csa2",
+      "context": 4096,
+      "decode_tokens": 64,
+      "prefill_ms_median": 6727.519388994551,
+      "prefill_tokens_per_s": 608.8425410858846,
+      "decode_ms_per_token_median": 93.26161692195001,
+      "decode_ms_per_token_std": 1.023286003770164,
+      "decode_tokens_per_s": 10.722524796421801
+    }
+  ],
+  "routing": [
+    {
+      "layer": 2,
+      "mode": "full",
+      "reference_top_k": 475136,
+      "matched_top_k": 475136,
+      "selected_entries": 475136,
+      "eligible_entries": 3686400,
+      "valid_scored_entries": 3686400,
+      "dot_products_per_head": 7864320,
+      "teacher_eligible_mass": 2230.0506591796875,
+      "teacher_candidate_mass": 2230.0506591796875,
+      "teacher_selected_mass": 990.4974212646484,
+      "recall_at_k_vs_full_scan": 1.0,
+      "scored_fraction_of_entries": 1.0,
+      "read_fraction_of_entries": 0.1288888888888889,
+      "teacher_candidate_mass_fraction": 1.0,
+      "teacher_selected_mass_fraction": 0.44415915718658955
+    },
+    {
+      "layer": 8,
+      "mode": "full",
+      "reference_top_k": 475136,
+      "matched_top_k": 475136,
+      "selected_entries": 475136,
+      "eligible_entries": 3686400,
+      "valid_scored_entries": 3686400,
+      "dot_products_per_head": 7864320,
+      "teacher_eligible_mass": 4986.006103515625,
+      "teacher_candidate_mass": 4986.006103515625,
+      "teacher_selected_mass": 4289.6962890625,
+      "recall_at_k_vs_full_scan": 1.0,
+      "scored_fraction_of_entries": 1.0,
+      "read_fraction_of_entries": 0.1288888888888889,
+      "teacher_candidate_mass_fraction": 1.0,
+      "teacher_selected_mass_fraction": 0.8603471796871331
+    },
+    {
+      "layer": 14,
+      "mode": "full",
+      "reference_top_k": 483456,
+      "matched_top_k": 483456,
+      "selected_entries": 483456,
+      "eligible_entries": 7376640,
+      "valid_scored_entries": 7376640,
+      "dot_products_per_head": 15728640,
+      "teacher_eligible_mass": 4052.1000366210938,
+      "teacher_candidate_mass": 4052.1000366210938,
+      "teacher_selected_mass": 3360.7215576171875,
+      "recall_at_k_vs_full_scan": 1.0,
+      "scored_fraction_of_entries": 1.0,
+      "read_fraction_of_entries": 0.0655387818844352,
+      "teacher_candidate_mass_fraction": 1.0,
+      "teacher_selected_mass_fraction": 0.8293777367894345
+    },
+    {
+      "layer": 18,
+      "mode": "reindex",
+      "reference_top_k": 483456,
+      "matched_top_k": 392183,
+      "selected_entries": 483456,
+      "eligible_entries": 7376640,
+      "valid_scored_entries": 3389184,
+      "dot_products_per_head": 4194304,
+      "teacher_eligible_mass": 5080.7445068359375,
+      "teacher_candidate_mass": 4580.572265625,
+      "teacher_selected_mass": 3968.3284301757812,
+      "recall_at_k_vs_full_scan": 0.8112072246491925,
+      "scored_fraction_of_entries": 0.4594482040603852,
+      "read_fraction_of_entries": 0.0655387818844352,
+      "teacher_candidate_mass_fraction": 0.9015553251028514,
+      "teacher_selected_mass_fraction": 0.7810525455150431
+    },
+    {
+      "layer": 22,
+      "mode": "reindex",
+      "reference_top_k": 483456,
+      "matched_top_k": 374918,
+      "selected_entries": 483456,
+      "eligible_entries": 7376640,
+      "valid_scored_entries": 3389184,
+      "dot_products_per_head": 4194304,
+      "teacher_eligible_mass": 6101.5272216796875,
+      "teacher_candidate_mass": 5680.3734130859375,
+      "teacher_selected_mass": 5173.031005859375,
+      "recall_at_k_vs_full_scan": 0.7754955983584856,
+      "scored_fraction_of_entries": 0.4594482040603852,
+      "read_fraction_of_entries": 0.0655387818844352,
+      "teacher_candidate_mass_fraction": 0.930975673254833,
+      "teacher_selected_mass_fraction": 0.8478256046254748
+    },
+    {
+      "layer": 25,
+      "mode": "reindex",
+      "reference_top_k": 483456,
+      "matched_top_k": 333965,
+      "selected_entries": 483456,
+      "eligible_entries": 7376640,
+      "valid_scored_entries": 3389184,
+      "dot_products_per_head": 4194304,
+      "teacher_eligible_mass": 6342.4874267578125,
+      "teacher_candidate_mass": 5936.7939453125,
+      "teacher_selected_mass": 5347.11572265625,
+      "recall_at_k_vs_full_scan": 0.690786752051893,
+      "scored_fraction_of_entries": 0.4594482040603852,
+      "read_fraction_of_entries": 0.0655387818844352,
+      "teacher_candidate_mass_fraction": 0.9360355875939518,
+      "teacher_selected_mass_fraction": 0.8430628809917275
+    }
+  ]
+}

@@ -1,0 +1,1577 @@
+{
+  "label": "B_all_m1",
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "base_revision": null,
+  "checkpoint": "/kaggle/working/runs_session1/B_all_m1/best.pt",
+  "device": "cuda:1",
+  "gpu": "Tesla T4",
+  "dtype": "torch.float16",
+  "pytorch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "adapter_config": {
+    "m": 1,
+    "top_k": 64,
+    "window": 128,
+    "index_heads": 4,
+    "index_dim": 32,
+    "block_size": 8,
+    "top_blocks": 64,
+    "latent_dim": 0,
+    "hierarchy": true,
+    "chunk_size": 128,
+    "layer_modes": [
+      "swa",
+      "swa",
+      "full",
+      "reuse",
+      "reindex",
+      "reuse",
+      "reindex",
+      "reuse",
+      "full",
+      "reuse",
+      "reindex",
+      "reuse",
+      "reindex",
+      "reuse",
+      "full",
+      "reuse",
+      "reindex",
+      "reuse",
+      "reindex",
+      "reuse",
+      "full",
+      "reuse",
+      "reindex",
+      "reuse",
+      "reindex",
+      "reuse",
+      "full",
+      "reuse"
+    ],
+    "lora_rank": 8,
+    "pooling": "gated",
+    "kv_fp8": false,
+    "layer_m": null,
+    "kv_quant": null,
+    "compressor_norm": false,
+    "learnable_sink": true
+  },
+  "complete": true,
+  "kv_summary": {
+    "dtype_bytes": 2,
+    "native_bytes_per_token": 114688,
+    "csa2_bytes_per_token": 20800.0,
+    "max_tokens_native_in_4GiB": 37449,
+    "max_tokens_csa2_in_4GiB": 205783,
+    "asymptotic_compression": 5.513846153846154
+  },
+  "kv": [
+    {
+      "method": "native",
+      "context": 1024,
+      "measured_cache_bytes": 117440512,
+      "measured_bytes_per_token": 114688.0,
+      "prefill_peak_allocated_bytes": 1533622784,
+      "analytic_native_bytes": 117440512
+    },
+    {
+      "method": "csa2",
+      "context": 1024,
+      "measured_cache_bytes": 35979264,
+      "measured_bytes_per_token": 35136.0,
+      "prefill_peak_allocated_bytes": 1451983872,
+      "analytic": {
+        "native_dense": 0,
+        "local_windows": 14680064,
+        "global_main": 20971520,
+        "global_indexer_k": 327680,
+        "total": 35979264,
+        "native_reference": 117440512,
+        "compression_ratio": 3.2641165755919856,
+        "saving_fraction": 0.6936383928571428
+      }
+    },
+    {
+      "method": "native",
+      "context": 2048,
+      "measured_cache_bytes": 234881024,
+      "measured_bytes_per_token": 114688.0,
+      "prefill_peak_allocated_bytes": 2169616896,
+      "analytic_native_bytes": 234881024
+    },
+    {
+      "method": "csa2",
+      "context": 2048,
+      "measured_cache_bytes": 57278464,
+      "measured_bytes_per_token": 27968.0,
+      "prefill_peak_allocated_bytes": 1493885952,
+      "analytic": {
+        "native_dense": 0,
+        "local_windows": 14680064,
+        "global_main": 41943040,
+        "global_indexer_k": 655360,
+        "total": 57278464,
+        "native_reference": 234881024,
+        "compression_ratio": 4.100686498855835,
+        "saving_fraction": 0.7561383928571428
+      }
+    },
+    {
+      "method": "native",
+      "context": 4096,
+      "measured_cache_bytes": 469762048,
+      "measured_bytes_per_token": 114688.0,
+      "prefill_peak_allocated_bytes": 4372740608,
+      "analytic_native_bytes": 469762048
+    },
+    {
+      "method": "csa2",
+      "context": 4096,
+      "measured_cache_bytes": 99876864,
+      "measured_bytes_per_token": 24384.0,
+      "prefill_peak_allocated_bytes": 1577690112,
+      "analytic": {
+        "native_dense": 0,
+        "local_windows": 14680064,
+        "global_main": 83886080,
+        "global_indexer_k": 1310720,
+        "total": 99876864,
+        "native_reference": 469762048,
+        "compression_ratio": 4.703412073490814,
+        "saving_fraction": 0.7873883928571428
+      }
+    },
+    {
+      "method": "native",
+      "context": 8192,
+      "measured_cache_bytes": 939524096,
+      "measured_bytes_per_token": 114688.0,
+      "prefill_peak_allocated_bytes": 12503529984,
+      "analytic_native_bytes": 939524096
+    },
+    {
+      "method": "csa2",
+      "context": 8192,
+      "measured_cache_bytes": 185073664,
+      "measured_bytes_per_token": 22592.0,
+      "prefill_peak_allocated_bytes": 1745298432,
+      "analytic": {
+        "native_dense": 0,
+        "local_windows": 14680064,
+        "global_main": 167772160,
+        "global_indexer_k": 2621440,
+        "total": 185073664,
+        "native_reference": 939524096,
+        "compression_ratio": 5.076487252124646,
+        "saving_fraction": 0.8030133928571428
+      }
+    }
+  ],
+  "quality": [
+    {
+      "dataset": "wikitext",
+      "length": 1024,
+      "segments": 6,
+      "tokens_sha256": "426af7ff61ded875bc33b40f255ceb8a5ec2714f92cb0d002380552633e3c2d6",
+      "all": {
+        "scored_tokens": 6138,
+        "utf8_bytes": 26976.0,
+        "native_nll": 2.7691600397557568,
+        "native_ppl": 15.945235019770626,
+        "native_bpb": 0.9090168341391316,
+        "native_accuracy": 0.46171391332681655,
+        "csa2_nll": 3.224372405920272,
+        "csa2_ppl": 25.1377928742316,
+        "csa2_bpb": 1.0584468771887012,
+        "csa2_accuracy": 0.3985011404366243,
+        "kl_native_to_csa2": 0.4897532293447901,
+        "top1_agreement": 0.6924079504724666,
+        "delta_bpb": 0.14943004304956964
+      },
+      "beyond_window": {
+        "scored_tokens": 5376,
+        "utf8_bytes": 23651.0,
+        "native_nll": 2.692160055521079,
+        "native_ppl": 14.763531550928422,
+        "native_bpb": 0.8828464339087913,
+        "native_accuracy": 0.4728422619047619,
+        "csa2_nll": 3.2003389929664854,
+        "csa2_ppl": 24.54084796204851,
+        "csa2_bpb": 1.0494947584729852,
+        "csa2_accuracy": 0.40234375,
+        "kl_native_to_csa2": 0.5445704854482999,
+        "top1_agreement": 0.6729910714285714,
+        "delta_bpb": 0.16664832456419398
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 3.1943155413375734,
+          "csa2_nll": 3.379000783890755,
+          "kl": 0.23621355393143517
+        },
+        {
+          "position_end": 512,
+          "native_nll": 2.652674304543756,
+          "csa2_nll": 3.1347593367751663,
+          "kl": 0.5012385904584656
+        },
+        {
+          "position_end": 768,
+          "native_nll": 2.5260269972850984,
+          "csa2_nll": 3.1672990120968856,
+          "kl": 0.6882282098063399
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 2.7033663090962103,
+          "csa2_nll": 3.2163993461535663,
+          "kl": 0.5335034625313044
+        }
+      ]
+    },
+    {
+      "dataset": "wikitext",
+      "length": 2048,
+      "segments": 6,
+      "tokens_sha256": "d5ca3fc0d6d634924f1a4ae09ff49cc0a3c0477df8a31de209e56fb02bc88e51",
+      "all": {
+        "scored_tokens": 12282,
+        "utf8_bytes": 51446.0,
+        "native_nll": 2.498542016037716,
+        "native_ppl": 12.164745021866334,
+        "native_bpb": 0.8605550859058662,
+        "native_accuracy": 0.4957661618628888,
+        "csa2_nll": 3.102953285315056,
+        "csa2_ppl": 22.263605064443276,
+        "csa2_bpb": 1.0687281678139604,
+        "csa2_accuracy": 0.40978667969386096,
+        "kl_native_to_csa2": 0.6120885687639674,
+        "top1_agreement": 0.6678065461651197,
+        "delta_bpb": 0.20817308190809425
+      },
+      "beyond_window": {
+        "scored_tokens": 11520,
+        "utf8_bytes": 48326.0,
+        "native_nll": 2.4582213309511074,
+        "native_ppl": 11.684011058042094,
+        "native_bpb": 0.8454095537709237,
+        "native_accuracy": 0.5004340277777778,
+        "csa2_nll": 3.0980595147150387,
+        "csa2_ppl": 22.154918249609572,
+        "csa2_bpb": 1.0654569948254584,
+        "csa2_accuracy": 0.4097222222222222,
+        "kl_native_to_csa2": 0.6452636195890392,
+        "top1_agreement": 0.6584201388888888,
+        "delta_bpb": 0.22004744105453466
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 2.952846957355261,
+          "csa2_nll": 3.151190969678803,
+          "kl": 0.24242734325166757
+        },
+        {
+          "position_end": 512,
+          "native_nll": 2.420535032878971,
+          "csa2_nll": 2.946075945258206,
+          "kl": 0.5320585537447778
+        },
+        {
+          "position_end": 768,
+          "native_nll": 2.4714811121105584,
+          "csa2_nll": 3.176242752600553,
+          "kl": 0.7350663995751555
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 2.5558522991179466,
+          "csa2_nll": 3.2154991635613044,
+          "kl": 0.6416231761315222
+        },
+        {
+          "position_end": 1280,
+          "native_nll": 2.3374122023887725,
+          "csa2_nll": 3.256188581619772,
+          "kl": 0.9065196634924604
+        },
+        {
+          "position_end": 1536,
+          "native_nll": 2.2196749988306337,
+          "csa2_nll": 2.8729741165531095,
+          "kl": 0.64293365326967
+        },
+        {
+          "position_end": 1792,
+          "native_nll": 2.4727367108083436,
+          "csa2_nll": 3.116313132598819,
+          "kl": 0.6397401864341722
+        },
+        {
+          "position_end": 2048,
+          "native_nll": 2.558029186571138,
+          "csa2_nll": 3.0890874572590357,
+          "kl": 0.5561209507042685
+        }
+      ]
+    },
+    {
+      "dataset": "wikitext",
+      "length": 4096,
+      "segments": 6,
+      "tokens_sha256": "77c1d00361b4ea31aa18564cbc86f25e57a653fc5d2f6c94a1bc310b61afd340",
+      "all": {
+        "scored_tokens": 24570,
+        "utf8_bytes": 100273.0,
+        "native_nll": 2.390361843478041,
+        "native_ppl": 10.917443634189802,
+        "native_bpb": 0.8450051087687354,
+        "native_accuracy": 0.5008954008954009,
+        "csa2_nll": 3.034012541400216,
+        "csa2_ppl": 20.78044793287916,
+        "csa2_bpb": 1.0725389147867512,
+        "csa2_accuracy": 0.4142857142857143,
+        "kl_native_to_csa2": 0.6567720714927437,
+        "top1_agreement": 0.6614570614570614,
+        "delta_bpb": 0.22753380601801587
+      },
+      "beyond_window": {
+        "scored_tokens": 23808,
+        "utf8_bytes": 97195.0,
+        "native_nll": 2.367401423024909,
+        "native_ppl": 10.669630373181402,
+        "native_bpb": 0.836614587939506,
+        "native_accuracy": 0.5026461693548387,
+        "csa2_nll": 3.029653674632761,
+        "csa2_ppl": 20.690065853794952,
+        "csa2_bpb": 1.0706475192380709,
+        "csa2_accuracy": 0.4136004704301075,
+        "kl_native_to_csa2": 0.6744983547240789,
+        "top1_agreement": 0.6555359543010753,
+        "delta_bpb": 0.23403293129856484
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 2.8898782074320835,
+          "csa2_nll": 3.1120071558578766,
+          "kl": 0.2705031100690694
+        },
+        {
+          "position_end": 512,
+          "native_nll": 2.1757613655355805,
+          "csa2_nll": 2.767062903087833,
+          "kl": 0.5987623423000367
+        },
+        {
+          "position_end": 768,
+          "native_nll": 2.2563818060964493,
+          "csa2_nll": 3.0536681277202384,
+          "kl": 0.8094878862433225
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 2.4338178186911343,
+          "csa2_nll": 3.109789991334926,
+          "kl": 0.673898339912057
+        },
+        {
+          "position_end": 1280,
+          "native_nll": 2.3714403040856,
+          "csa2_nll": 3.1430044743163514,
+          "kl": 0.7963257427862777
+        },
+        {
+          "position_end": 1536,
+          "native_nll": 2.2425932567099687,
+          "csa2_nll": 2.9508297064108056,
+          "kl": 0.6958987174702808
+        },
+        {
+          "position_end": 1792,
+          "native_nll": 2.4748739178322694,
+          "csa2_nll": 3.0417525138949864,
+          "kl": 0.5684710787233295
+        },
+        {
+          "position_end": 2048,
+          "native_nll": 2.5110111035328657,
+          "csa2_nll": 3.0952547888613062,
+          "kl": 0.6269583746981956
+        },
+        {
+          "position_end": 2304,
+          "native_nll": 2.384206749977807,
+          "csa2_nll": 3.052590810921288,
+          "kl": 0.6708701924734441
+        },
+        {
+          "position_end": 2560,
+          "native_nll": 2.4997331190336425,
+          "csa2_nll": 3.105986915728181,
+          "kl": 0.6123478475220357
+        },
+        {
+          "position_end": 2816,
+          "native_nll": 2.405596816025733,
+          "csa2_nll": 3.0346776980608943,
+          "kl": 0.6231232848527194
+        },
+        {
+          "position_end": 3072,
+          "native_nll": 2.346439948485036,
+          "csa2_nll": 3.026999905870658,
+          "kl": 0.6686921052599691
+        },
+        {
+          "position_end": 3328,
+          "native_nll": 2.164022876917175,
+          "csa2_nll": 3.005135469485168,
+          "kl": 0.8283569719311382
+        },
+        {
+          "position_end": 3584,
+          "native_nll": 2.260783971265288,
+          "csa2_nll": 2.8634346242697006,
+          "kl": 0.67233317346007
+        },
+        {
+          "position_end": 3840,
+          "native_nll": 2.3882399680582593,
+          "csa2_nll": 3.1068644800082503,
+          "kl": 0.7135327926305308
+        },
+        {
+          "position_end": 4096,
+          "native_nll": 2.441206879391304,
+          "csa2_nll": 3.0753023850266556,
+          "kl": 0.6788775330104768
+        }
+      ]
+    },
+    {
+      "dataset": "pg19",
+      "length": 1024,
+      "segments": 6,
+      "tokens_sha256": "a7265454933529f64a49bb6d5c993c69b684c4656a9e069090f26a57bd8a5018",
+      "all": {
+        "scored_tokens": 6138,
+        "utf8_bytes": 24068.0,
+        "native_nll": 3.240595156432974,
+        "native_ppl": 25.548922829169346,
+        "native_bpb": 1.1923017977316146,
+        "native_accuracy": 0.4014336917562724,
+        "csa2_nll": 3.614330748125037,
+        "csa2_ppl": 37.12649063588074,
+        "csa2_bpb": 1.3298091370751774,
+        "csa2_accuracy": 0.35320951449983706,
+        "kl_native_to_csa2": 0.3764941505628045,
+        "top1_agreement": 0.6870316063864451,
+        "delta_bpb": 0.13750733934356285
+      },
+      "beyond_window": {
+        "scored_tokens": 5376,
+        "utf8_bytes": 20939.0,
+        "native_nll": 3.1782147873901323,
+        "native_ppl": 24.003863279915194,
+        "native_bpb": 1.177229417603234,
+        "native_accuracy": 0.4099702380952381,
+        "csa2_nll": 3.587750015376238,
+        "csa2_ppl": 36.15264146028874,
+        "csa2_bpb": 1.328923670566544,
+        "csa2_accuracy": 0.35732886904761907,
+        "kl_native_to_csa2": 0.4150973542903221,
+        "top1_agreement": 0.6675967261904762,
+        "delta_bpb": 0.15169425296330985
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 3.433473811058491,
+          "csa2_nll": 3.6285476513022936,
+          "kl": 0.2158245649809487
+        },
+        {
+          "position_end": 512,
+          "native_nll": 3.3066512110579303,
+          "csa2_nll": 3.671238562534427,
+          "kl": 0.38029081390273706
+        },
+        {
+          "position_end": 768,
+          "native_nll": 3.1210632267113354,
+          "csa2_nll": 3.556601442989745,
+          "kl": 0.4395841123583561
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 3.10064569933736,
+          "csa2_nll": 3.6008828046444608,
+          "kl": 0.47064488732465215
+        }
+      ]
+    },
+    {
+      "dataset": "pg19",
+      "length": 2048,
+      "segments": 6,
+      "tokens_sha256": "130be44873a1e531c08d3d0a98cb737cb3bf60a8adc5d2f9fe7f522b8a709be8",
+      "all": {
+        "scored_tokens": 12282,
+        "utf8_bytes": 49527.0,
+        "native_nll": 3.1293668571594204,
+        "native_ppl": 22.859501629834952,
+        "native_bpb": 1.1195876222729209,
+        "native_accuracy": 0.4076697606253053,
+        "csa2_nll": 3.5364239340403114,
+        "csa2_ppl": 34.34388333768452,
+        "csa2_bpb": 1.2652196576451245,
+        "csa2_accuracy": 0.35051294577430386,
+        "kl_native_to_csa2": 0.4250039126076095,
+        "top1_agreement": 0.67358736362156,
+        "delta_bpb": 0.1456320353722036
+      },
+      "beyond_window": {
+        "scored_tokens": 11520,
+        "utf8_bytes": 46398.0,
+        "native_nll": 3.0928874124717796,
+        "native_ppl": 22.04062656614896,
+        "native_bpb": 1.1078778219891108,
+        "native_accuracy": 0.41206597222222224,
+        "csa2_nll": 3.5188786954714613,
+        "csa2_ppl": 33.74656706226648,
+        "csa2_bpb": 1.2604686640912046,
+        "csa2_accuracy": 0.35234375,
+        "kl_native_to_csa2": 0.44623271035018813,
+        "top1_agreement": 0.6637152777777777,
+        "delta_bpb": 0.15259084210209384
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 3.43341678567856,
+          "csa2_nll": 3.6285071904653705,
+          "kl": 0.21571839366758164
+        },
+        {
+          "position_end": 512,
+          "native_nll": 3.3065707994709137,
+          "csa2_nll": 3.671102444874047,
+          "kl": 0.380664281752009
+        },
+        {
+          "position_end": 768,
+          "native_nll": 3.1210208914206397,
+          "csa2_nll": 3.5562063160188964,
+          "kl": 0.4395206128851233
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 3.111274547677454,
+          "csa2_nll": 3.6112756988175874,
+          "kl": 0.47011367475684374
+        },
+        {
+          "position_end": 1280,
+          "native_nll": 3.1118619953781526,
+          "csa2_nll": 3.5483337658617606,
+          "kl": 0.46339609231815376
+        },
+        {
+          "position_end": 1536,
+          "native_nll": 2.86065102334414,
+          "csa2_nll": 3.3234880925527173,
+          "kl": 0.44709089108160543
+        },
+        {
+          "position_end": 1792,
+          "native_nll": 3.0667896903205,
+          "csa2_nll": 3.4682049419918712,
+          "kl": 0.48537469364782737
+        },
+        {
+          "position_end": 2048,
+          "native_nll": 3.0229333681686303,
+          "csa2_nll": 3.484068508358672,
+          "kl": 0.4984395185875911
+        }
+      ]
+    },
+    {
+      "dataset": "pg19",
+      "length": 4096,
+      "segments": 6,
+      "tokens_sha256": "4867956dca923ef2cbcef799ec02ce00f0596aca8f1327a37577ee8a6ad71145",
+      "all": {
+        "scored_tokens": 24570,
+        "utf8_bytes": 99424.0,
+        "native_nll": 3.0379455630153887,
+        "native_ppl": 20.862338817520012,
+        "native_bpb": 1.0830997393695136,
+        "native_accuracy": 0.41383801383801383,
+        "csa2_nll": 3.500527391748457,
+        "csa2_ppl": 33.132921381011435,
+        "csa2_bpb": 1.2480211468619367,
+        "csa2_accuracy": 0.34936914936914937,
+        "kl_native_to_csa2": 0.47554034987353655,
+        "top1_agreement": 0.6508750508750508,
+        "delta_bpb": 0.164921407492423
+      },
+      "beyond_window": {
+        "scored_tokens": 23808,
+        "utf8_bytes": 96295.0,
+        "native_nll": 3.0173555749248324,
+        "native_ppl": 20.437175583164034,
+        "native_bpb": 1.0762674530921974,
+        "native_accuracy": 0.41616263440860213,
+        "csa2_nll": 3.490878693113866,
+        "csa2_ppl": 32.8147691534621,
+        "csa2_bpb": 1.2451694958705937,
+        "csa2_accuracy": 0.3502604166666667,
+        "kl_native_to_csa2": 0.487424870651474,
+        "top1_agreement": 0.6454133064516129,
+        "delta_bpb": 0.16890204277839627
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 3.433704214379967,
+          "csa2_nll": 3.6288403011749324,
+          "kl": 0.21587206459010608
+        },
+        {
+          "position_end": 512,
+          "native_nll": 3.3065421171527114,
+          "csa2_nll": 3.6708582076134917,
+          "kl": 0.38048356699016495
+        },
+        {
+          "position_end": 768,
+          "native_nll": 3.120991035676429,
+          "csa2_nll": 3.5563669371632045,
+          "kl": 0.43987318532895375
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 3.1111937793160345,
+          "csa2_nll": 3.6101508277566956,
+          "kl": 0.4693040388618354
+        },
+        {
+          "position_end": 1280,
+          "native_nll": 3.111630163485968,
+          "csa2_nll": 3.5486442019531146,
+          "kl": 0.46382116809706986
+        },
+        {
+          "position_end": 1536,
+          "native_nll": 2.860791176457179,
+          "csa2_nll": 3.3228648231601787,
+          "kl": 0.44719993283589093
+        },
+        {
+          "position_end": 1792,
+          "native_nll": 3.0666018971065796,
+          "csa2_nll": 3.469728779234856,
+          "kl": 0.486396371371787
+        },
+        {
+          "position_end": 2048,
+          "native_nll": 3.0203563119617485,
+          "csa2_nll": 3.481127095502591,
+          "kl": 0.4978365797037725
+        },
+        {
+          "position_end": 2304,
+          "native_nll": 3.015331135915074,
+          "csa2_nll": 3.5337258462722665,
+          "kl": 0.5167499726134205
+        },
+        {
+          "position_end": 2560,
+          "native_nll": 3.0976049306631808,
+          "csa2_nll": 3.561184903481376,
+          "kl": 0.49906891405381276
+        },
+        {
+          "position_end": 2816,
+          "native_nll": 2.8199950079654115,
+          "csa2_nll": 3.3569016140376484,
+          "kl": 0.5332178348869926
+        },
+        {
+          "position_end": 3072,
+          "native_nll": 2.859191305889881,
+          "csa2_nll": 3.431114264652573,
+          "kl": 0.5691197885846009
+        },
+        {
+          "position_end": 3328,
+          "native_nll": 3.047508281467477,
+          "csa2_nll": 3.5688949067194833,
+          "kl": 0.5228588267362966
+        },
+        {
+          "position_end": 3584,
+          "native_nll": 2.921799568989416,
+          "csa2_nll": 3.407704887227434,
+          "kl": 0.5537479570588933
+        },
+        {
+          "position_end": 3840,
+          "native_nll": 2.7979845669041965,
+          "csa2_nll": 3.3339683712029378,
+          "kl": 0.5088917551232726
+        },
+        {
+          "position_end": 4096,
+          "native_nll": 3.015817075510648,
+          "csa2_nll": 3.526463614191439,
+          "kl": 0.5043160462035041
+        }
+      ]
+    }
+  ],
+  "needle": [
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 1024,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "12507",
+          "output": "12507."
+        },
+        {
+          "method": "csa2",
+          "answer": "12507",
+          "output": "a special key that is used to protect sensitive information. The"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 1024,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "11618",
+          "output": "11618."
+        },
+        {
+          "method": "csa2",
+          "answer": "11618",
+          "output": "a special code that is used to protect sensitive information. It"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 1024,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "22078",
+          "output": "22078."
+        },
+        {
+          "method": "csa2",
+          "answer": "22078",
+          "output": "22078. The pass key is"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 2048,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "47856",
+          "output": "47856."
+        },
+        {
+          "method": "csa2",
+          "answer": "47856",
+          "output": "a special code used to protect sensitive information. It is a"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 2048,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "87456",
+          "output": "87456."
+        },
+        {
+          "method": "csa2",
+          "answer": "87456",
+          "output": "the password that is used to access the website. The pass"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 2048,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "97599",
+          "output": "97599."
+        },
+        {
+          "method": "csa2",
+          "answer": "97599",
+          "output": "97599. Remember it. 9"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 4096,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "97328",
+          "output": "97328."
+        },
+        {
+          "method": "csa2",
+          "answer": "97328",
+          "output": "a special type of password that is used to protect sensitive information"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 4096,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "49433",
+          "output": "49433."
+        },
+        {
+          "method": "csa2",
+          "answer": "49433",
+          "output": "a special code used to protect sensitive information. It is a"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 4096,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "81344",
+          "output": "81344."
+        },
+        {
+          "method": "csa2",
+          "answer": "81344",
+          "output": "81344. Remember it. 8"
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 1024,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "6422662",
+          "output": "**6422662**."
+        },
+        {
+          "method": "csa2",
+          "answer": "6422662",
+          "output": "1000. This number is associated with the"
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 1024,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "9790719",
+          "output": "**9790719**."
+        },
+        {
+          "method": "csa2",
+          "answer": "9790719",
+          "output": "100. This number is often associated with the"
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 1024,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "1264676",
+          "output": "**1264676**."
+        },
+        {
+          "method": "csa2",
+          "answer": "1264676",
+          "output": "1264676."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 2048,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "9669755",
+          "output": "**9669755**."
+        },
+        {
+          "method": "csa2",
+          "answer": "9669755",
+          "output": "1000."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 2048,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "3224408",
+          "output": "**3224408**."
+        },
+        {
+          "method": "csa2",
+          "answer": "3224408",
+          "output": "1000. This number is significant because it"
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 2048,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "1090742",
+          "output": "**1090742**."
+        },
+        {
+          "method": "csa2",
+          "answer": "1090742",
+          "output": "1090742."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 4096,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "6264504",
+          "output": "**6264504**."
+        },
+        {
+          "method": "csa2",
+          "answer": "6264504",
+          "output": "1000."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 4096,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 0,
+      "accuracy": 0.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "6403541",
+          "output": "**6403541**."
+        },
+        {
+          "method": "csa2",
+          "answer": "6403541",
+          "output": "1000."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 4096,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "8002280",
+          "output": "**8002280**. This number"
+        },
+        {
+          "method": "csa2",
+          "answer": "8002280",
+          "output": "8002280."
+        }
+      ]
+    }
+  ],
+  "speed": [
+    {
+      "method": "native",
+      "context": 1024,
+      "decode_tokens": 64,
+      "prefill_ms_median": 255.65030900179408,
+      "prefill_tokens_per_s": 4005.4713956665464,
+      "decode_ms_per_token_median": 42.51188060948152,
+      "decode_ms_per_token_std": 0.3712030152089487,
+      "decode_tokens_per_s": 23.522836102832102
+    },
+    {
+      "method": "csa2",
+      "context": 1024,
+      "decode_tokens": 64,
+      "prefill_ms_median": 1224.8283769949921,
+      "prefill_tokens_per_s": 836.0354962646221,
+      "decode_ms_per_token_median": 91.88478454689175,
+      "decode_ms_per_token_std": 0.7959685842989711,
+      "decode_tokens_per_s": 10.883194697917236
+    },
+    {
+      "method": "native",
+      "context": 2048,
+      "decode_tokens": 64,
+      "prefill_ms_median": 828.052682998532,
+      "prefill_tokens_per_s": 2473.272585246404,
+      "decode_ms_per_token_median": 43.74418017187054,
+      "decode_ms_per_token_std": 1.3105420266598238,
+      "decode_tokens_per_s": 22.860183824934147
+    },
+    {
+      "method": "csa2",
+      "context": 2048,
+      "decode_tokens": 64,
+      "prefill_ms_median": 2494.7989550055354,
+      "prefill_tokens_per_s": 820.9078314270241,
+      "decode_ms_per_token_median": 96.02202078121991,
+      "decode_ms_per_token_std": 3.8486009353289847,
+      "decode_tokens_per_s": 10.414277806946354
+    },
+    {
+      "method": "native",
+      "context": 4096,
+      "decode_tokens": 64,
+      "prefill_ms_median": 3053.8030530005926,
+      "prefill_tokens_per_s": 1341.2783761465462,
+      "decode_ms_per_token_median": 53.939956796966726,
+      "decode_ms_per_token_std": 0.18754502420940547,
+      "decode_tokens_per_s": 18.539132386851193
+    },
+    {
+      "method": "csa2",
+      "context": 4096,
+      "decode_tokens": 64,
+      "prefill_ms_median": 4905.843339001876,
+      "prefill_tokens_per_s": 834.9227068537733,
+      "decode_ms_per_token_median": 97.03033896869329,
+      "decode_ms_per_token_std": 4.324899584305479,
+      "decode_tokens_per_s": 10.306054896115006
+    }
+  ],
+  "routing": [
+    {
+      "layer": 2,
+      "mode": "full",
+      "reference_top_k": 483456,
+      "matched_top_k": 483456,
+      "selected_entries": 483456,
+      "eligible_entries": 7376640,
+      "valid_scored_entries": 7376640,
+      "dot_products_per_head": 15728640,
+      "teacher_eligible_mass": 2233.326416015625,
+      "teacher_candidate_mass": 2233.326416015625,
+      "teacher_selected_mass": 831.9741058349609,
+      "recall_at_k_vs_full_scan": 1.0,
+      "scored_fraction_of_entries": 1.0,
+      "read_fraction_of_entries": 0.0655387818844352,
+      "teacher_candidate_mass_fraction": 1.0,
+      "teacher_selected_mass_fraction": 0.37252687286046066
+    },
+    {
+      "layer": 4,
+      "mode": "reindex",
+      "reference_top_k": 483456,
+      "matched_top_k": 311909,
+      "selected_entries": 483456,
+      "eligible_entries": 7376640,
+      "valid_scored_entries": 3389184,
+      "dot_products_per_head": 4194304,
+      "teacher_eligible_mass": 4751.261474609375,
+      "teacher_candidate_mass": 4587.318115234375,
+      "teacher_selected_mass": 4403.929931640625,
+      "recall_at_k_vs_full_scan": 0.645165227032036,
+      "scored_fraction_of_entries": 0.4594482040603852,
+      "read_fraction_of_entries": 0.0655387818844352,
+      "teacher_candidate_mass_fraction": 0.9654947722302573,
+      "teacher_selected_mass_fraction": 0.9268969841325548
+    },
+    {
+      "layer": 6,
+      "mode": "reindex",
+      "reference_top_k": 483456,
+      "matched_top_k": 337450,
+      "selected_entries": 483456,
+      "eligible_entries": 7376640,
+      "valid_scored_entries": 3389184,
+      "dot_products_per_head": 4194304,
+      "teacher_eligible_mass": 4723.6641845703125,
+      "teacher_candidate_mass": 4324.712890625,
+      "teacher_selected_mass": 3832.4029541015625,
+      "recall_at_k_vs_full_scan": 0.6979952674079958,
+      "scored_fraction_of_entries": 0.4594482040603852,
+      "read_fraction_of_entries": 0.0655387818844352,
+      "teacher_candidate_mass_fraction": 0.9155419863993564,
+      "teacher_selected_mass_fraction": 0.8113199423913274
+    },
+    {
+      "layer": 8,
+      "mode": "full",
+      "reference_top_k": 483456,
+      "matched_top_k": 483456,
+      "selected_entries": 483456,
+      "eligible_entries": 7376640,
+      "valid_scored_entries": 7376640,
+      "dot_products_per_head": 15728640,
+      "teacher_eligible_mass": 4990.0533447265625,
+      "teacher_candidate_mass": 4990.0533447265625,
+      "teacher_selected_mass": 4193.8199462890625,
+      "recall_at_k_vs_full_scan": 1.0,
+      "scored_fraction_of_entries": 1.0,
+      "read_fraction_of_entries": 0.0655387818844352,
+      "teacher_candidate_mass_fraction": 1.0,
+      "teacher_selected_mass_fraction": 0.8404358944821799
+    },
+    {
+      "layer": 10,
+      "mode": "reindex",
+      "reference_top_k": 483456,
+      "matched_top_k": 430302,
+      "selected_entries": 483456,
+      "eligible_entries": 7376640,
+      "valid_scored_entries": 3389184,
+      "dot_products_per_head": 4194304,
+      "teacher_eligible_mass": 3657.7112426757812,
+      "teacher_candidate_mass": 3446.5133666992188,
+      "teacher_selected_mass": 3176.8814697265625,
+      "recall_at_k_vs_full_scan": 0.8900541104050834,
+      "scored_fraction_of_entries": 0.4594482040603852,
+      "read_fraction_of_entries": 0.0655387818844352,
+      "teacher_candidate_mass_fraction": 0.9422595546875204,
+      "teacher_selected_mass_fraction": 0.8685435396487258
+    },
+    {
+      "layer": 12,
+      "mode": "reindex",
+      "reference_top_k": 483456,
+      "matched_top_k": 430487,
+      "selected_entries": 483456,
+      "eligible_entries": 7376640,
+      "valid_scored_entries": 3389184,
+      "dot_products_per_head": 4194304,
+      "teacher_eligible_mass": 4172.5589599609375,
+      "teacher_candidate_mass": 3805.6094360351562,
+      "teacher_selected_mass": 3320.1517944335938,
+      "recall_at_k_vs_full_scan": 0.8904367719089225,
+      "scored_fraction_of_entries": 0.4594482040603852,
+      "read_fraction_of_entries": 0.0655387818844352,
+      "teacher_candidate_mass_fraction": 0.9120564796215087,
+      "teacher_selected_mass_fraction": 0.7957111753945536
+    },
+    {
+      "layer": 14,
+      "mode": "full",
+      "reference_top_k": 483456,
+      "matched_top_k": 483456,
+      "selected_entries": 483456,
+      "eligible_entries": 7376640,
+      "valid_scored_entries": 7376640,
+      "dot_products_per_head": 15728640,
+      "teacher_eligible_mass": 4052.1000366210938,
+      "teacher_candidate_mass": 4052.1000366210938,
+      "teacher_selected_mass": 3299.1754760742188,
+      "recall_at_k_vs_full_scan": 1.0,
+      "scored_fraction_of_entries": 1.0,
+      "read_fraction_of_entries": 0.0655387818844352,
+      "teacher_candidate_mass_fraction": 1.0,
+      "teacher_selected_mass_fraction": 0.8141890491986193
+    },
+    {
+      "layer": 16,
+      "mode": "reindex",
+      "reference_top_k": 483456,
+      "matched_top_k": 368252,
+      "selected_entries": 483456,
+      "eligible_entries": 7376640,
+      "valid_scored_entries": 3389184,
+      "dot_products_per_head": 4194304,
+      "teacher_eligible_mass": 4712.1409912109375,
+      "teacher_candidate_mass": 4169.793395996094,
+      "teacher_selected_mass": 3639.8650512695312,
+      "recall_at_k_vs_full_scan": 0.7617073735769129,
+      "scored_fraction_of_entries": 0.4594482040603852,
+      "read_fraction_of_entries": 0.0655387818844352,
+      "teacher_candidate_mass_fraction": 0.8849042088879709,
+      "teacher_selected_mass_fraction": 0.7724440032797384
+    },
+    {
+      "layer": 18,
+      "mode": "reindex",
+      "reference_top_k": 483456,
+      "matched_top_k": 355930,
+      "selected_entries": 483456,
+      "eligible_entries": 7376640,
+      "valid_scored_entries": 3389184,
+      "dot_products_per_head": 4194304,
+      "teacher_eligible_mass": 5080.7445068359375,
+      "teacher_candidate_mass": 4488.9361572265625,
+      "teacher_selected_mass": 3939.5408325195312,
+      "recall_at_k_vs_full_scan": 0.7362200489806725,
+      "scored_fraction_of_entries": 0.4594482040603852,
+      "read_fraction_of_entries": 0.0655387818844352,
+      "teacher_candidate_mass_fraction": 0.883519364374036,
+      "teacher_selected_mass_fraction": 0.7753865259744979
+    },
+    {
+      "layer": 20,
+      "mode": "full",
+      "reference_top_k": 483456,
+      "matched_top_k": 483456,
+      "selected_entries": 483456,
+      "eligible_entries": 7376640,
+      "valid_scored_entries": 7376640,
+      "dot_products_per_head": 15728640,
+      "teacher_eligible_mass": 5732.8546142578125,
+      "teacher_candidate_mass": 5732.8546142578125,
+      "teacher_selected_mass": 4973.05419921875,
+      "recall_at_k_vs_full_scan": 1.0,
+      "scored_fraction_of_entries": 1.0,
+      "read_fraction_of_entries": 0.0655387818844352,
+      "teacher_candidate_mass_fraction": 1.0,
+      "teacher_selected_mass_fraction": 0.8674656055031621
+    },
+    {
+      "layer": 22,
+      "mode": "reindex",
+      "reference_top_k": 483456,
+      "matched_top_k": 354142,
+      "selected_entries": 483456,
+      "eligible_entries": 7376640,
+      "valid_scored_entries": 3389184,
+      "dot_products_per_head": 4194304,
+      "teacher_eligible_mass": 6101.5272216796875,
+      "teacher_candidate_mass": 5720.8341064453125,
+      "teacher_selected_mass": 5033.114501953125,
+      "recall_at_k_vs_full_scan": 0.7325216772570824,
+      "scored_fraction_of_entries": 0.4594482040603852,
+      "read_fraction_of_entries": 0.0655387818844352,
+      "teacher_candidate_mass_fraction": 0.9376069135803062,
+      "teacher_selected_mass_fraction": 0.824894214037049
+    },
+    {
+      "layer": 24,
+      "mode": "reindex",
+      "reference_top_k": 483456,
+      "matched_top_k": 345845,
+      "selected_entries": 483456,
+      "eligible_entries": 7376640,
+      "valid_scored_entries": 3389184,
+      "dot_products_per_head": 4194304,
+      "teacher_eligible_mass": 6471.895751953125,
+      "teacher_candidate_mass": 6214.0057373046875,
+      "teacher_selected_mass": 5718.3087158203125,
+      "recall_at_k_vs_full_scan": 0.7153598259200423,
+      "scored_fraction_of_entries": 0.4594482040603852,
+      "read_fraction_of_entries": 0.0655387818844352,
+      "teacher_candidate_mass_fraction": 0.9601523225137534,
+      "teacher_selected_mass_fraction": 0.8835600780643924
+    },
+    {
+      "layer": 26,
+      "mode": "full",
+      "reference_top_k": 483456,
+      "matched_top_k": 483456,
+      "selected_entries": 483456,
+      "eligible_entries": 7376640,
+      "valid_scored_entries": 7376640,
+      "dot_products_per_head": 15728640,
+      "teacher_eligible_mass": 6139.5621337890625,
+      "teacher_candidate_mass": 6139.5621337890625,
+      "teacher_selected_mass": 5207.41455078125,
+      "recall_at_k_vs_full_scan": 1.0,
+      "scored_fraction_of_entries": 1.0,
+      "read_fraction_of_entries": 0.0655387818844352,
+      "teacher_candidate_mass_fraction": 1.0,
+      "teacher_selected_mass_fraction": 0.8481736054306315
+    }
+  ]
+}

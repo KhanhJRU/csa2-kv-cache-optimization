@@ -1,0 +1,1342 @@
+{
+  "label": "A_fair_lora",
+  "model": "Qwen/Qwen3-0.6B-Base",
+  "base_revision": null,
+  "checkpoint": "/kaggle/working/runs_session1/A_fair_lora/best.pt",
+  "device": "cuda:1",
+  "gpu": "Tesla T4",
+  "dtype": "torch.float16",
+  "pytorch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "adapter_config": {
+    "m": 1,
+    "top_k": 64,
+    "window": 128,
+    "index_heads": 4,
+    "index_dim": 32,
+    "block_size": 8,
+    "top_blocks": 16,
+    "latent_dim": 0,
+    "hierarchy": true,
+    "chunk_size": 128,
+    "layer_modes": [
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native",
+      "native"
+    ],
+    "lora_rank": 8,
+    "pooling": "gated",
+    "kv_fp8": false,
+    "layer_m": null,
+    "kv_quant": null,
+    "compressor_norm": false,
+    "learnable_sink": false
+  },
+  "complete": true,
+  "kv_summary": {
+    "dtype_bytes": 2,
+    "native_bytes_per_token": 114688,
+    "csa2_bytes_per_token": 114688,
+    "max_tokens_native_in_4GiB": 37449,
+    "max_tokens_csa2_in_4GiB": 37449,
+    "asymptotic_compression": 1.0
+  },
+  "kv": [
+    {
+      "method": "native",
+      "context": 1024,
+      "measured_cache_bytes": 117440512,
+      "measured_bytes_per_token": 114688.0,
+      "prefill_peak_allocated_bytes": 1529003520,
+      "analytic_native_bytes": 117440512
+    },
+    {
+      "method": "csa2",
+      "context": 1024,
+      "measured_cache_bytes": 117440512,
+      "measured_bytes_per_token": 114688.0,
+      "prefill_peak_allocated_bytes": 1352826880,
+      "analytic": {
+        "native_dense": 117440512,
+        "local_windows": 0,
+        "global_main": 0,
+        "global_indexer_k": 0,
+        "total": 117440512,
+        "native_reference": 117440512,
+        "compression_ratio": 1.0,
+        "saving_fraction": 0.0
+      }
+    },
+    {
+      "method": "native",
+      "context": 2048,
+      "measured_cache_bytes": 234881024,
+      "measured_bytes_per_token": 114688.0,
+      "prefill_peak_allocated_bytes": 2164997632,
+      "analytic_native_bytes": 234881024
+    },
+    {
+      "method": "csa2",
+      "context": 2048,
+      "measured_cache_bytes": 234881024,
+      "measured_bytes_per_token": 114688.0,
+      "prefill_peak_allocated_bytes": 1502265344,
+      "analytic": {
+        "native_dense": 234881024,
+        "local_windows": 0,
+        "global_main": 0,
+        "global_indexer_k": 0,
+        "total": 234881024,
+        "native_reference": 234881024,
+        "compression_ratio": 1.0,
+        "saving_fraction": 0.0
+      }
+    },
+    {
+      "method": "native",
+      "context": 4096,
+      "measured_cache_bytes": 469762048,
+      "measured_bytes_per_token": 114688.0,
+      "prefill_peak_allocated_bytes": 4368121344,
+      "analytic_native_bytes": 469762048
+    },
+    {
+      "method": "csa2",
+      "context": 4096,
+      "measured_cache_bytes": 469762048,
+      "measured_bytes_per_token": 114688.0,
+      "prefill_peak_allocated_bytes": 1801142272,
+      "analytic": {
+        "native_dense": 469762048,
+        "local_windows": 0,
+        "global_main": 0,
+        "global_indexer_k": 0,
+        "total": 469762048,
+        "native_reference": 469762048,
+        "compression_ratio": 1.0,
+        "saving_fraction": 0.0
+      }
+    },
+    {
+      "method": "native",
+      "context": 8192,
+      "measured_cache_bytes": 939524096,
+      "measured_bytes_per_token": 114688.0,
+      "prefill_peak_allocated_bytes": 12498910720,
+      "analytic_native_bytes": 939524096
+    },
+    {
+      "method": "csa2",
+      "context": 8192,
+      "measured_cache_bytes": 939524096,
+      "measured_bytes_per_token": 114688.0,
+      "prefill_peak_allocated_bytes": 2398896128,
+      "analytic": {
+        "native_dense": 939524096,
+        "local_windows": 0,
+        "global_main": 0,
+        "global_indexer_k": 0,
+        "total": 939524096,
+        "native_reference": 939524096,
+        "compression_ratio": 1.0,
+        "saving_fraction": 0.0
+      }
+    }
+  ],
+  "quality": [
+    {
+      "dataset": "wikitext",
+      "length": 1024,
+      "segments": 6,
+      "tokens_sha256": "426af7ff61ded875bc33b40f255ceb8a5ec2714f92cb0d002380552633e3c2d6",
+      "all": {
+        "scored_tokens": 6138,
+        "utf8_bytes": 26976.0,
+        "native_nll": 2.7691600397557568,
+        "native_ppl": 15.945235019770626,
+        "native_bpb": 0.9090168341391316,
+        "native_accuracy": 0.46171391332681655,
+        "csa2_nll": 2.771238263942487,
+        "csa2_ppl": 15.978407250578725,
+        "csa2_bpb": 0.9096990412863283,
+        "csa2_accuracy": 0.46106223525578366,
+        "kl_native_to_csa2": 0.014152687324361384,
+        "top1_agreement": 0.9560117302052786,
+        "delta_bpb": 0.0006822071471966895
+      },
+      "beyond_window": {
+        "scored_tokens": 5376,
+        "utf8_bytes": 23651.0,
+        "native_nll": 2.692160055521079,
+        "native_ppl": 14.763531550928422,
+        "native_bpb": 0.8828464339087913,
+        "native_accuracy": 0.4728422619047619,
+        "csa2_nll": 2.6928757527372795,
+        "csa2_ppl": 14.77410155136947,
+        "csa2_bpb": 0.8830811341948256,
+        "csa2_accuracy": 0.4732142857142857,
+        "kl_native_to_csa2": 0.010752980616738825,
+        "top1_agreement": 0.9624255952380952,
+        "delta_bpb": 0.00023470028603433946
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 3.1943155413375734,
+          "csa2_nll": 3.2015841644341,
+          "kl": 0.028188294322005387
+        },
+        {
+          "position_end": 512,
+          "native_nll": 2.652674304543756,
+          "csa2_nll": 2.649606920928671,
+          "kl": 0.012472167490196492
+        },
+        {
+          "position_end": 768,
+          "native_nll": 2.5260269972850984,
+          "csa2_nll": 2.5304189026101684,
+          "kl": 0.009133176485376515
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 2.7033663090962103,
+          "csa2_nll": 2.7030768121258504,
+          "kl": 0.006788344033888728
+        }
+      ]
+    },
+    {
+      "dataset": "wikitext",
+      "length": 2048,
+      "segments": 6,
+      "tokens_sha256": "d5ca3fc0d6d634924f1a4ae09ff49cc0a3c0477df8a31de209e56fb02bc88e51",
+      "all": {
+        "scored_tokens": 12282,
+        "utf8_bytes": 51446.0,
+        "native_nll": 2.498542016037716,
+        "native_ppl": 12.164745021866334,
+        "native_bpb": 0.8605550859058662,
+        "native_accuracy": 0.4957661618628888,
+        "csa2_nll": 2.502271845044687,
+        "csa2_ppl": 12.210202161692104,
+        "csa2_bpb": 0.8618397244274141,
+        "csa2_accuracy": 0.4953590620420127,
+        "kl_native_to_csa2": 0.009016842665765608,
+        "top1_agreement": 0.9624653965152256,
+        "delta_bpb": 0.0012846385215479206
+      },
+      "beyond_window": {
+        "scored_tokens": 11520,
+        "utf8_bytes": 48326.0,
+        "native_nll": 2.4582213309511074,
+        "native_ppl": 11.684011058042094,
+        "native_bpb": 0.8454095537709237,
+        "native_accuracy": 0.5004340277777778,
+        "csa2_nll": 2.4613065026875116,
+        "csa2_ppl": 11.720113901826398,
+        "csa2_bpb": 0.8464705785159865,
+        "csa2_accuracy": 0.5005208333333333,
+        "kl_native_to_csa2": 0.007459184024440557,
+        "top1_agreement": 0.9655381944444444,
+        "delta_bpb": 0.0010610247450627552
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 2.952846957355261,
+          "csa2_nll": 2.9609642860055474,
+          "kl": 0.021507702062085337
+        },
+        {
+          "position_end": 512,
+          "native_nll": 2.420535032878971,
+          "csa2_nll": 2.423672546705544,
+          "kl": 0.011530212688974103
+        },
+        {
+          "position_end": 768,
+          "native_nll": 2.4714811121105584,
+          "csa2_nll": 2.4708486199681126,
+          "kl": 0.007893778696109419
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 2.5558522991179466,
+          "csa2_nll": 2.557856644991349,
+          "kl": 0.005725749363571009
+        },
+        {
+          "position_end": 1280,
+          "native_nll": 2.3374122023887725,
+          "csa2_nll": 2.3380751284752264,
+          "kl": 0.00604609756278061
+        },
+        {
+          "position_end": 1536,
+          "native_nll": 2.2196749988306337,
+          "csa2_nll": 2.220999284277371,
+          "kl": 0.006630015031816076
+        },
+        {
+          "position_end": 1792,
+          "native_nll": 2.4727367108083436,
+          "csa2_nll": 2.481497468159636,
+          "kl": 0.007456930893067278
+        },
+        {
+          "position_end": 2048,
+          "native_nll": 2.558029186571138,
+          "csa2_nll": 2.564503875644242,
+          "kl": 0.0053298527232581204
+        }
+      ]
+    },
+    {
+      "dataset": "wikitext",
+      "length": 4096,
+      "segments": 6,
+      "tokens_sha256": "77c1d00361b4ea31aa18564cbc86f25e57a653fc5d2f6c94a1bc310b61afd340",
+      "all": {
+        "scored_tokens": 24570,
+        "utf8_bytes": 100273.0,
+        "native_nll": 2.390361843478041,
+        "native_ppl": 10.917443634189802,
+        "native_bpb": 0.8450051087687354,
+        "native_accuracy": 0.5008954008954009,
+        "csa2_nll": 2.392691495767959,
+        "csa2_ppl": 10.942907130782352,
+        "csa2_bpb": 0.8458286527405429,
+        "csa2_accuracy": 0.5012617012617012,
+        "kl_native_to_csa2": 0.007845345958226469,
+        "top1_agreement": 0.967073667073667,
+        "delta_bpb": 0.0008235439718075055
+      },
+      "beyond_window": {
+        "scored_tokens": 23808,
+        "utf8_bytes": 97195.0,
+        "native_nll": 2.367401423024909,
+        "native_ppl": 10.669630373181402,
+        "native_bpb": 0.836614587939506,
+        "native_accuracy": 0.5026461693548387,
+        "csa2_nll": 2.3696329746392357,
+        "csa2_ppl": 10.693466790270703,
+        "csa2_bpb": 0.8374031946439408,
+        "csa2_accuracy": 0.5032762096774194,
+        "kl_native_to_csa2": 0.006822026898147038,
+        "top1_agreement": 0.9685819892473119,
+        "delta_bpb": 0.0007886067044347023
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 2.8898782074320835,
+          "csa2_nll": 2.8879049366664113,
+          "kl": 0.026875846971679922
+        },
+        {
+          "position_end": 512,
+          "native_nll": 2.1757613655355805,
+          "csa2_nll": 2.172628323803044,
+          "kl": 0.013002506471506322
+        },
+        {
+          "position_end": 768,
+          "native_nll": 2.2563818060964493,
+          "csa2_nll": 2.259937026999673,
+          "kl": 0.007443100460839142
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 2.4338178186911343,
+          "csa2_nll": 2.434907922030535,
+          "kl": 0.006452245397545298
+        },
+        {
+          "position_end": 1280,
+          "native_nll": 2.3714403040856,
+          "csa2_nll": 2.3714974824504913,
+          "kl": 0.005574261609873246
+        },
+        {
+          "position_end": 1536,
+          "native_nll": 2.2425932567099687,
+          "csa2_nll": 2.2396806138334853,
+          "kl": 0.009084499455231968
+        },
+        {
+          "position_end": 1792,
+          "native_nll": 2.4748739178322694,
+          "csa2_nll": 2.478688053731806,
+          "kl": 0.007770707236481507
+        },
+        {
+          "position_end": 2048,
+          "native_nll": 2.5110111035328657,
+          "csa2_nll": 2.5196792385430817,
+          "kl": 0.006214370930547257
+        },
+        {
+          "position_end": 2304,
+          "native_nll": 2.384206749977807,
+          "csa2_nll": 2.387080057142659,
+          "kl": 0.004842704822524117
+        },
+        {
+          "position_end": 2560,
+          "native_nll": 2.4997331190336425,
+          "csa2_nll": 2.505982038853619,
+          "kl": 0.006686002246495126
+        },
+        {
+          "position_end": 2816,
+          "native_nll": 2.405596816025733,
+          "csa2_nll": 2.406792905397611,
+          "kl": 0.005336666613727004
+        },
+        {
+          "position_end": 3072,
+          "native_nll": 2.346439948485036,
+          "csa2_nll": 2.3548562122387007,
+          "kl": 0.0060904679103167365
+        },
+        {
+          "position_end": 3328,
+          "native_nll": 2.164022876917175,
+          "csa2_nll": 2.1648836396134428,
+          "kl": 0.0059543531357153885
+        },
+        {
+          "position_end": 3584,
+          "native_nll": 2.260783971265288,
+          "csa2_nll": 2.2623031490012786,
+          "kl": 0.0045054084577133375
+        },
+        {
+          "position_end": 3840,
+          "native_nll": 2.3882399680582593,
+          "csa2_nll": 2.399087588796913,
+          "kl": 0.004900954878237863
+        },
+        {
+          "position_end": 4096,
+          "native_nll": 2.441206879391304,
+          "csa2_nll": 2.4373291088607347,
+          "kl": 0.004779462626424419
+        }
+      ]
+    },
+    {
+      "dataset": "pg19",
+      "length": 1024,
+      "segments": 6,
+      "tokens_sha256": "a7265454933529f64a49bb6d5c993c69b684c4656a9e069090f26a57bd8a5018",
+      "all": {
+        "scored_tokens": 6138,
+        "utf8_bytes": 24068.0,
+        "native_nll": 3.240595156432974,
+        "native_ppl": 25.548922829169346,
+        "native_bpb": 1.1923017977316146,
+        "native_accuracy": 0.4014336917562724,
+        "csa2_nll": 3.245047329957098,
+        "csa2_ppl": 25.66292465660765,
+        "csa2_bpb": 1.193939871678028,
+        "csa2_accuracy": 0.39996741609644837,
+        "kl_native_to_csa2": 0.00840836297430323,
+        "top1_agreement": 0.9622026718800912,
+        "delta_bpb": 0.0016380739464134653
+      },
+      "beyond_window": {
+        "scored_tokens": 5376,
+        "utf8_bytes": 20939.0,
+        "native_nll": 3.1782147873901323,
+        "native_ppl": 24.003863279915194,
+        "native_bpb": 1.177229417603234,
+        "native_accuracy": 0.4099702380952381,
+        "csa2_nll": 3.1823903953169315,
+        "csa2_ppl": 24.10430355536861,
+        "csa2_bpb": 1.1787760872957005,
+        "csa2_accuracy": 0.40811011904761907,
+        "kl_native_to_csa2": 0.005527299891841864,
+        "top1_agreement": 0.9670758928571429,
+        "delta_bpb": 0.001546669692466418
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 3.433473811058491,
+          "csa2_nll": 3.4402562273623403,
+          "kl": 0.0196396227712962
+        },
+        {
+          "position_end": 512,
+          "native_nll": 3.3066512110579303,
+          "csa2_nll": 3.310757395769651,
+          "kl": 0.0062271365089275514
+        },
+        {
+          "position_end": 768,
+          "native_nll": 3.1210632267113354,
+          "csa2_nll": 3.1266350610891442,
+          "kl": 0.0037728830426364546
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 3.10064569933736,
+          "csa2_nll": 3.101981785825494,
+          "kl": 0.003976497600235258
+        }
+      ]
+    },
+    {
+      "dataset": "pg19",
+      "length": 2048,
+      "segments": 6,
+      "tokens_sha256": "130be44873a1e531c08d3d0a98cb737cb3bf60a8adc5d2f9fe7f522b8a709be8",
+      "all": {
+        "scored_tokens": 12282,
+        "utf8_bytes": 49527.0,
+        "native_nll": 3.1293668571594204,
+        "native_ppl": 22.859501629834952,
+        "native_bpb": 1.1195876222729209,
+        "native_accuracy": 0.4076697606253053,
+        "csa2_nll": 3.134181695358083,
+        "csa2_ppl": 22.96983182936866,
+        "csa2_bpb": 1.1213102177679606,
+        "csa2_accuracy": 0.4066927210552027,
+        "kl_native_to_csa2": 0.005683291077008945,
+        "top1_agreement": 0.9640937957987299,
+        "delta_bpb": 0.0017225954950397249
+      },
+      "beyond_window": {
+        "scored_tokens": 11520,
+        "utf8_bytes": 46398.0,
+        "native_nll": 3.0928874124717796,
+        "native_ppl": 22.04062656614896,
+        "native_bpb": 1.1078778219891108,
+        "native_accuracy": 0.41206597222222224,
+        "csa2_nll": 3.0976098337419278,
+        "csa2_ppl": 22.144957844082164,
+        "csa2_bpb": 1.1095694017634634,
+        "csa2_accuracy": 0.4109375,
+        "kl_native_to_csa2": 0.004162429216024511,
+        "top1_agreement": 0.96640625,
+        "delta_bpb": 0.0016915797743526362
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 3.43341678567856,
+          "csa2_nll": 3.4401322021397505,
+          "kl": 0.019596714898696632
+        },
+        {
+          "position_end": 512,
+          "native_nll": 3.3065707994709137,
+          "csa2_nll": 3.3109672843755455,
+          "kl": 0.006224255851229025
+        },
+        {
+          "position_end": 768,
+          "native_nll": 3.1210208914206397,
+          "csa2_nll": 3.126842290084826,
+          "kl": 0.0037721964615586856
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 3.111274547677454,
+          "csa2_nll": 3.1127849044716562,
+          "kl": 0.003968556932970897
+        },
+        {
+          "position_end": 1280,
+          "native_nll": 3.1118619953781526,
+          "csa2_nll": 3.1146744262035497,
+          "kl": 0.002970964361498518
+        },
+        {
+          "position_end": 1536,
+          "native_nll": 2.86065102334414,
+          "csa2_nll": 2.868125176786535,
+          "kl": 0.0030590609813643255
+        },
+        {
+          "position_end": 1792,
+          "native_nll": 3.0667896903205,
+          "csa2_nll": 3.070457354203048,
+          "kl": 0.0028368480173434443
+        },
+        {
+          "position_end": 2048,
+          "native_nll": 3.0229333681686303,
+          "csa2_nll": 3.029059290204626,
+          "kl": 0.0030273563664468977
+        }
+      ]
+    },
+    {
+      "dataset": "pg19",
+      "length": 4096,
+      "segments": 6,
+      "tokens_sha256": "4867956dca923ef2cbcef799ec02ce00f0596aca8f1327a37577ee8a6ad71145",
+      "all": {
+        "scored_tokens": 24570,
+        "utf8_bytes": 99424.0,
+        "native_nll": 3.0379455630153887,
+        "native_ppl": 20.862338817520012,
+        "native_bpb": 1.0830997393695136,
+        "native_accuracy": 0.41383801383801383,
+        "csa2_nll": 3.0413241986942916,
+        "csa2_ppl": 20.932944267676284,
+        "csa2_bpb": 1.0843043032260207,
+        "csa2_accuracy": 0.41245421245421243,
+        "kl_native_to_csa2": 0.0041794586895752646,
+        "top1_agreement": 0.968050468050468,
+        "delta_bpb": 0.0012045638565070238
+      },
+      "beyond_window": {
+        "scored_tokens": 23808,
+        "utf8_bytes": 96295.0,
+        "native_nll": 3.0173555749248324,
+        "native_ppl": 20.437175583164034,
+        "native_bpb": 1.0762674530921974,
+        "native_accuracy": 0.41616263440860213,
+        "csa2_nll": 3.0206710953532525,
+        "csa2_ppl": 20.50504791017773,
+        "csa2_bpb": 1.0774500736480328,
+        "csa2_accuracy": 0.4146925403225806,
+        "kl_native_to_csa2": 0.0033951580908545983,
+        "top1_agreement": 0.9693380376344086,
+        "delta_bpb": 0.0011826205558354008
+      },
+      "by_position": [
+        {
+          "position_end": 256,
+          "native_nll": 3.433704214379967,
+          "csa2_nll": 3.439922797201177,
+          "kl": 0.019612317242175454
+        },
+        {
+          "position_end": 512,
+          "native_nll": 3.3065421171527114,
+          "csa2_nll": 3.311025545167913,
+          "kl": 0.006224501021739955
+        },
+        {
+          "position_end": 768,
+          "native_nll": 3.120991035676429,
+          "csa2_nll": 3.1269760830691404,
+          "kl": 0.003772658380722197
+        },
+        {
+          "position_end": 1024,
+          "native_nll": 3.1111937793160345,
+          "csa2_nll": 3.1126264885000636,
+          "kl": 0.003992157513035092
+        },
+        {
+          "position_end": 1280,
+          "native_nll": 3.111630163485968,
+          "csa2_nll": 3.1147727132805265,
+          "kl": 0.0029722231904234877
+        },
+        {
+          "position_end": 1536,
+          "native_nll": 2.860791176457179,
+          "csa2_nll": 2.8679123235225696,
+          "kl": 0.003065407056953203
+        },
+        {
+          "position_end": 1792,
+          "native_nll": 3.0666018971065796,
+          "csa2_nll": 3.0704982922598085,
+          "kl": 0.00284703784833736
+        },
+        {
+          "position_end": 2048,
+          "native_nll": 3.0203563119617485,
+          "csa2_nll": 3.026653985826768,
+          "kl": 0.0030194737916274437
+        },
+        {
+          "position_end": 2304,
+          "native_nll": 3.015331135915074,
+          "csa2_nll": 3.019067490608959,
+          "kl": 0.003166908349669558
+        },
+        {
+          "position_end": 2560,
+          "native_nll": 3.0976049306631808,
+          "csa2_nll": 3.0968627850489128,
+          "kl": 0.002638026965697667
+        },
+        {
+          "position_end": 2816,
+          "native_nll": 2.8199950079654115,
+          "csa2_nll": 2.8221912838003207,
+          "kl": 0.0026844561288232685
+        },
+        {
+          "position_end": 3072,
+          "native_nll": 2.859191305889881,
+          "csa2_nll": 2.8602679497506416,
+          "kl": 0.0026261973047980725
+        },
+        {
+          "position_end": 3328,
+          "native_nll": 3.047508281467477,
+          "csa2_nll": 3.0516615633508337,
+          "kl": 0.0026822821888480655
+        },
+        {
+          "position_end": 3584,
+          "native_nll": 2.921799568989416,
+          "csa2_nll": 2.921833481498792,
+          "kl": 0.002559569653497388
+        },
+        {
+          "position_end": 3840,
+          "native_nll": 2.7979845669041965,
+          "csa2_nll": 2.7984550167491378,
+          "kl": 0.0024448954475545883
+        },
+        {
+          "position_end": 4096,
+          "native_nll": 3.015817075510648,
+          "csa2_nll": 3.0203775566526305,
+          "kl": 0.0025568887856140875
+        }
+      ]
+    }
+  ],
+  "needle": [
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 1024,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "12507",
+          "output": "12507."
+        },
+        {
+          "method": "csa2",
+          "answer": "12507",
+          "output": "12507. Remember it. 1"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 1024,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "11618",
+          "output": "11618."
+        },
+        {
+          "method": "csa2",
+          "answer": "11618",
+          "output": "11618. Remember it. 1"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 1024,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "22078",
+          "output": "22078."
+        },
+        {
+          "method": "csa2",
+          "answer": "22078",
+          "output": "22078. Remember it. 2"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 2048,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "47856",
+          "output": "47856."
+        },
+        {
+          "method": "csa2",
+          "answer": "47856",
+          "output": "47856. Remember it. 4"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 2048,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "87456",
+          "output": "87456."
+        },
+        {
+          "method": "csa2",
+          "answer": "87456",
+          "output": "87456. Remember it."
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 2048,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "97599",
+          "output": "97599."
+        },
+        {
+          "method": "csa2",
+          "answer": "97599",
+          "output": "97599. Remember it. 9"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 4096,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "97328",
+          "output": "97328."
+        },
+        {
+          "method": "csa2",
+          "answer": "97328",
+          "output": "97328. Remember it. 9"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 4096,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "49433",
+          "output": "49433."
+        },
+        {
+          "method": "csa2",
+          "answer": "49433",
+          "output": "49433. Remember it. 4"
+        }
+      ]
+    },
+    {
+      "task": "passkey",
+      "method": "native",
+      "context": 4096,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "passkey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "81344",
+          "output": "81344."
+        },
+        {
+          "method": "csa2",
+          "answer": "81344",
+          "output": "81344. Remember it. 8"
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 1024,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "6422662",
+          "output": "**6422662**."
+        },
+        {
+          "method": "csa2",
+          "answer": "6422662",
+          "output": "**6422662**."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 1024,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "9790719",
+          "output": "**9790719**."
+        },
+        {
+          "method": "csa2",
+          "answer": "9790719",
+          "output": "**9790719**."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 1024,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 1024,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "1264676",
+          "output": "**1264676**."
+        },
+        {
+          "method": "csa2",
+          "answer": "1264676",
+          "output": "**1264676**."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 2048,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "9669755",
+          "output": "**9669755**."
+        },
+        {
+          "method": "csa2",
+          "answer": "9669755",
+          "output": "**9669755**."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 2048,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "3224408",
+          "output": "**3224408**."
+        },
+        {
+          "method": "csa2",
+          "answer": "3224408",
+          "output": "**3224408**."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 2048,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 2048,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "1090742",
+          "output": "**1090742**."
+        },
+        {
+          "method": "csa2",
+          "answer": "1090742",
+          "output": "**1090742**."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 4096,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 0.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "6264504",
+          "output": "**6264504**."
+        },
+        {
+          "method": "csa2",
+          "answer": "6264504",
+          "output": "**6264504**. This number"
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 4096,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 50.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "6403541",
+          "output": "**6403541**."
+        },
+        {
+          "method": "csa2",
+          "answer": "6403541",
+          "output": "**6403541**."
+        }
+      ]
+    },
+    {
+      "task": "multikey",
+      "method": "native",
+      "context": 4096,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    },
+    {
+      "task": "multikey",
+      "method": "csa2",
+      "context": 4096,
+      "depth": 100.0,
+      "trials": 4,
+      "correct": 4,
+      "accuracy": 1.0,
+      "examples": [
+        {
+          "method": "native",
+          "answer": "8002280",
+          "output": "**8002280**. This number"
+        },
+        {
+          "method": "csa2",
+          "answer": "8002280",
+          "output": "**8002280**. This number"
+        }
+      ]
+    }
+  ],
+  "speed": [
+    {
+      "method": "native",
+      "context": 1024,
+      "decode_tokens": 64,
+      "prefill_ms_median": 256.23649899989687,
+      "prefill_tokens_per_s": 3996.3081137805125,
+      "decode_ms_per_token_median": 45.058438359376396,
+      "decode_ms_per_token_std": 1.1243684218842005,
+      "decode_tokens_per_s": 22.19340120099626
+    },
+    {
+      "method": "csa2",
+      "context": 1024,
+      "decode_tokens": 64,
+      "prefill_ms_median": 99.6507869999732,
+      "prefill_tokens_per_s": 10275.884725328615,
+      "decode_ms_per_token_median": 46.025200421880186,
+      "decode_ms_per_token_std": 2.0224603293808623,
+      "decode_tokens_per_s": 21.727227493497328
+    },
+    {
+      "method": "native",
+      "context": 2048,
+      "decode_tokens": 64,
+      "prefill_ms_median": 814.473187999738,
+      "prefill_tokens_per_s": 2514.508801731922,
+      "decode_ms_per_token_median": 43.930488546870095,
+      "decode_ms_per_token_std": 1.3432217120855308,
+      "decode_tokens_per_s": 22.763234215642402
+    },
+    {
+      "method": "csa2",
+      "context": 2048,
+      "decode_tokens": 64,
+      "prefill_ms_median": 240.69367100037198,
+      "prefill_tokens_per_s": 8508.740555944385,
+      "decode_ms_per_token_median": 44.79801131250127,
+      "decode_ms_per_token_std": 0.14859534789948628,
+      "decode_tokens_per_s": 22.322419471351427
+    },
+    {
+      "method": "native",
+      "context": 4096,
+      "decode_tokens": 64,
+      "prefill_ms_median": 2947.305780000079,
+      "prefill_tokens_per_s": 1389.743822237505,
+      "decode_ms_per_token_median": 53.71748668749632,
+      "decode_ms_per_token_std": 0.0473222296517391,
+      "decode_tokens_per_s": 18.615911906257658
+    },
+    {
+      "method": "csa2",
+      "context": 4096,
+      "decode_tokens": 64,
+      "prefill_ms_median": 556.415188000301,
+      "prefill_tokens_per_s": 7361.409408540056,
+      "decode_ms_per_token_median": 44.865473531245925,
+      "decode_ms_per_token_std": 0.49557702022127054,
+      "decode_tokens_per_s": 22.28885424119204
+    }
+  ],
+  "routing": []
+}

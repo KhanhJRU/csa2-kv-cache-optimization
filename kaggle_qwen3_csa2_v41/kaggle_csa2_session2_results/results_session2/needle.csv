@@ -1,0 +1,55 @@
+config,task,method,context,depth,trials,correct,accuracy
+Qwen3 gốc,passkey,native,1024,0.0,4,4,1.0
+E_v41_3dim_fp8,passkey,csa2,1024,0.0,4,0,0.0
+Qwen3 gốc,passkey,native,1024,50.0,4,4,1.0
+E_v41_3dim_fp8,passkey,csa2,1024,50.0,4,0,0.0
+Qwen3 gốc,passkey,native,1024,100.0,4,4,1.0
+E_v41_3dim_fp8,passkey,csa2,1024,100.0,4,3,0.75
+Qwen3 gốc,passkey,native,2048,0.0,4,4,1.0
+E_v41_3dim_fp8,passkey,csa2,2048,0.0,4,0,0.0
+Qwen3 gốc,passkey,native,2048,50.0,4,4,1.0
+E_v41_3dim_fp8,passkey,csa2,2048,50.0,4,0,0.0
+Qwen3 gốc,passkey,native,2048,100.0,4,4,1.0
+E_v41_3dim_fp8,passkey,csa2,2048,100.0,4,4,1.0
+Qwen3 gốc,passkey,native,4096,0.0,4,4,1.0
+E_v41_3dim_fp8,passkey,csa2,4096,0.0,4,0,0.0
+Qwen3 gốc,passkey,native,4096,50.0,4,4,1.0
+E_v41_3dim_fp8,passkey,csa2,4096,50.0,4,0,0.0
+Qwen3 gốc,passkey,native,4096,100.0,4,4,1.0
+E_v41_3dim_fp8,passkey,csa2,4096,100.0,4,4,1.0
+Qwen3 gốc,multikey,native,1024,0.0,4,4,1.0
+E_v41_3dim_fp8,multikey,csa2,1024,0.0,4,0,0.0
+Qwen3 gốc,multikey,native,1024,50.0,4,4,1.0
+E_v41_3dim_fp8,multikey,csa2,1024,50.0,4,0,0.0
+Qwen3 gốc,multikey,native,1024,100.0,4,4,1.0
+E_v41_3dim_fp8,multikey,csa2,1024,100.0,4,4,1.0
+Qwen3 gốc,multikey,native,2048,0.0,4,4,1.0
+E_v41_3dim_fp8,multikey,csa2,2048,0.0,4,0,0.0
+Qwen3 gốc,multikey,native,2048,50.0,4,4,1.0
+E_v41_3dim_fp8,multikey,csa2,2048,50.0,4,0,0.0
+Qwen3 gốc,multikey,native,2048,100.0,4,4,1.0
+E_v41_3dim_fp8,multikey,csa2,2048,100.0,4,4,1.0
+Qwen3 gốc,multikey,native,4096,0.0,4,4,1.0
+E_v41_3dim_fp8,multikey,csa2,4096,0.0,4,0,0.0
+Qwen3 gốc,multikey,native,4096,50.0,4,4,1.0
+E_v41_3dim_fp8,multikey,csa2,4096,50.0,4,0,0.0
+Qwen3 gốc,multikey,native,4096,100.0,4,4,1.0
+E_v41_3dim_fp8,multikey,csa2,4096,100.0,4,4,1.0
+F_v41_3dim_fp4,passkey,csa2,1024,0.0,4,0,0.0
+F_v41_3dim_fp4,passkey,csa2,1024,50.0,4,0,0.0
+F_v41_3dim_fp4,passkey,csa2,1024,100.0,4,4,1.0
+F_v41_3dim_fp4,passkey,csa2,2048,0.0,4,0,0.0
+F_v41_3dim_fp4,passkey,csa2,2048,50.0,4,0,0.0
+F_v41_3dim_fp4,passkey,csa2,2048,100.0,4,4,1.0
+F_v41_3dim_fp4,passkey,csa2,4096,0.0,4,0,0.0
+F_v41_3dim_fp4,passkey,csa2,4096,50.0,4,0,0.0
+F_v41_3dim_fp4,passkey,csa2,4096,100.0,4,4,1.0
+F_v41_3dim_fp4,multikey,csa2,1024,0.0,4,0,0.0
+F_v41_3dim_fp4,multikey,csa2,1024,50.0,4,0,0.0
+F_v41_3dim_fp4,multikey,csa2,1024,100.0,4,4,1.0
+F_v41_3dim_fp4,multikey,csa2,2048,0.0,4,0,0.0
+F_v41_3dim_fp4,multikey,csa2,2048,50.0,4,0,0.0
+F_v41_3dim_fp4,multikey,csa2,2048,100.0,4,4,1.0
+F_v41_3dim_fp4,multikey,csa2,4096,0.0,4,0,0.0
+F_v41_3dim_fp4,multikey,csa2,4096,50.0,4,0,0.0
+F_v41_3dim_fp4,multikey,csa2,4096,100.0,4,4,1.0
